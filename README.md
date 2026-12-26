@@ -1,5 +1,7 @@
 # Four flat tori from 71 eigenvalues
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25652793.svg)](https://doi.org/10.5281/zenodo.25652793)
+
 **bigjokker · Version 1.0.0 · 26 December 2026**
 
 [Paper](paper.pdf) · [TeX](paper.tex) · [Link supplement](all-links.pdf) · [Verification](VERIFY.md) · [Length lists](lists.txt) · [Matrices](examples.json) · [Sources](SOURCES.md) · [Citation](CITATION.cff) · [Licenses](LICENSE.md)
