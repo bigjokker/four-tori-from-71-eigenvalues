@@ -1,0 +1,1574 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.075in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,62,89}
+\definecolor{accent}{RGB}{10,94,96}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Four flat tori from 71 eigenvalues},
+ pdfauthor={bigjokker},pdfsubject={Positive definite lattices and isospectral flat tori}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\ww}{\mathcal W}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\hbox to\textwidth{\small\sffamily\color{ink}bigjokker\hspace{1.4em}%
+ Four flat tori from 71 eigenvalues\hfill Version 1.0.0\quad\thepage}}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\linespread{1.115}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\T}{\mathrm{T}}
+\newcommand{\Pp}{\mathrm{P}}
+\newcommand{\Ei}[1]{E_{#1}}
+\newcommand{\Ss}[1]{\mathrm{S}_{#1}}
+\newcommand{\spc}{\operatorname{Spec}}
+\newcommand{\bk}[1]{{\color{ink}\bfseries #1}}
+\newcommand{\ot}{\mathop{\perp}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\pg}{\clearpage}
+\newcommand{\op}[1]{\smallskip\noindent\bk{#1}\enspace}
+\DeclareMathOperator{\tr}{tr}
+\setlength{\tabcolsep}{5pt}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Four flat tori from 71 eigenvalues\par}
+\vspace{5pt}
+{\large\color{accent}Sharp spectral cutoffs in dimension five\par}
+\vspace{9pt}
+{\large bigjokker\par}
+\vspace{3pt}
+{\small Version 1.0.0 \quad 26 December 2026}
+\end{center}
+
+\begin{abstract}
+Six flat five-dimensional tori have the same first 70 positive
+eigenvalues, counted with multiplicity. These are all the possibilities.
+The next eigenvalue leaves exactly four tori, and those four agree forever.
+The first $56$ allow a continuous family. The $57$th leaves only
+sixteen classes. If the volume is supplied, $55$ suffice for the quartet,
+and one fewer does not.
+We prove this by recovering lattices with arbitrary real Gram entries
+from a finite list. The same calculation on eight further lists gives
+nine spectra of multiplicity four and eighteen of multiplicity one.
+We determine the least number of positive eigenvalues specifying each
+spectrum. For two of the singletons it is 431. They belong to an explicit
+family of equal-volume pairs with unbounded sharp index. We also determine which
+pairs in each quartet can be matched orbit by orbit under a finite
+orthogonal group, and which quartets deform locally. In one family we
+determine the graph of such matchings on the whole positive ray.
+\end{abstract}
+
+\section{The question}
+For a flat torus $X$ of dimension five, let $b(X)$ be the least $m$ for
+which every flat five-torus agreeing with $X$ on the first $m$ positive
+eigenvalues has its \emph{entire} spectrum. We count repetitions and
+take the spectrum of the scalar Laplacian. For the spectra in this paper
+the integer $b(X)$ exists by explicit calculation.
+
+Use the frequency lattice $\Lambda$. The torus is $\R^5/\Lambda^*$ and
+the eigenvalues divided by $4\pi^2$ are the squared lengths in $\Lambda$.
+This follows by expanding in the characters of the torus. Torus isometry
+amounts to isometry of frequency lattices. We call the set of lattice
+isometry classes with a specified spectrum its \emph{fibre}. See
+\cite{NRR} for the background. Unless volume is explicitly supplied, the competitors
+have unrestricted volume. No arithmetic structure is assumed.
+
+\begin{thm}\label{main}
+The four rank-five examples of \cite{small} form one whole fibre.
+Their common value of $b$ is $71$. For each of the other eight quartets
+defined below the fibre also has size four. The exact cutoffs are in
+Table~\ref{results}. Each member of each quartet is indecomposable
+and has lattice automorphism group $\{\pm I\}$.
+\end{thm}
+
+The construction in \cite{small} gave a lower bound. The inverse
+argument here excludes additional classes. We also obtain sharp
+cutoffs for the extra classes present just before the fourfold spectra
+separate. Sections 10 and 11 follow the first quartet locally
+and globally. Section~\ref{sec:delay} treats the pair with index $431$. Section~\ref{sec:steps} gives the full transition from an interval to the
+first quartet. The unrestricted maximum fibre size in dimension five
+is left open.
+
+
+\pg
+\section{Where the decisive eigenvalue occurs}
+Throughout, vectors are rows. A displayed matrix $H$ is \emph{twice}
+the Gram matrix. Its squared length function is $Q(x)=xHx^t/2$ on
+$\Z^5$. We count one vector per antipodal pair and omit zero in all
+length tables. Each count therefore contributes twice to the list of
+positive eigenvalues.
+
+\op{The six inputs.}
+Write a symmetric matrix by its five successive lower triangular
+rows. The first four use the same bases as \cite{small}, with squared
+lengths divided by $16$. The last two have different spectra.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+&1&2&3&4&5\\
+\midrule
+$L_2$&$16$&$5,20$&$3,4,22$&$-5,6,10,32$&$7,3,7,-1,32$\\
+$L_3$&$16$&$2,20$&$-6,4,22$&$8,-6,-10,32$&$6,-2,4,-4,34$\\
+$L_4$&$16$&$5,20$&$-1,4,22$&$8,6,10,32$&$-8,-7,5,-4,34$\\
+$F$&$16$&$-2,20$&$-6,-4,22$&$-8,-6,10,32$&$6,-7,-5,4,34$\\
+$E_1$&$16$&$2,20$&$6,-4,22$&$1,6,10,32$&$5,-3,-2,-1,32$\\
+$E_2$&$16$&$2,20$&$6,-4,22$&$8,-6,10,32$&$5,2,3,-9,34$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All six give exactly this list through squared length $29$, with
+exponents indicating repetition,
+\[
+  8,10,11,13,16^3,17^4,18,19,20^3,22,23^3,24,25^5,27,28,29^6 .
+\]
+There are $34$ pairs. The inverse calculation in Sections 3--5 gives
+exactly the six classes displayed. At $30$ the quartet contributes one
+pair per member, $E_1$ contributes two and $E_2$ contributes five.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(390,100)
+\put(0,41){\makebox(78,20){\bk{6 classes}}}
+\put(79,51){\line(1,0){33}}
+\put(112,51){\line(1,0){118}}
+\qbezier[180](112,51)(127,66)(142,81)
+\put(142,81){\line(1,0){88}}
+\qbezier[180](112,51)(127,36)(142,21)
+\put(142,21){\line(1,0){88}}
+\put(142,82){\makebox(88,16){\small One pair}}
+\put(148,52){\makebox(82,16){\small Two pairs}}
+\put(142,22){\makebox(88,16){\small Five pairs}}
+\put(236,71){\makebox(150,20)[l]{\color{accent}$L_2,L_3,L_4,F$ \enspace $b=71$}}
+\put(236,41){\makebox(150,20)[l]{$E_1$ \hspace{57pt} $b=73$}}
+\put(236,11){\makebox(150,20)[l]{$E_2$ \hspace{57pt} $b=73$}}
+\put(0,18){\makebox(89,16)[l]{\small Through 29}}
+\put(136,1){\makebox(102,16){\small At norm $30$}}
+\end{picture}
+\end{center}
+
+\op{Why counting repetitions matters.}
+Positions $69,70$ have squared length $30$ on all six lists. Position
+$71$ has value $31$ on the quartet and $30$ on both rivals. Thus a query
+through squared length $30$ and a query for the first $70$ values give
+different information. The former asks for \emph{all} the copies of $30$.
+The rivals, in turn, split at position $73$.
+
+The program \texttt{check71.py} verifies the sharp four-class cutoff by
+a second method. It uses the 35-pair list through $30$ directly. It does
+not need the enumeration of all six classes through $29$.
+
+
+\pg
+\section{Recovering a basis from real competitors}
+Fix an integer bound $L$ and prescribe the entire multiset of positive
+squared lengths through $L$. Our lists contain only integers. An unknown
+lattice may have arbitrary real inner products. We will use a finite
+test that stops without a conclusion if its hypotheses fail.
+
+Choose $v_i$ successively shortest outside the real span of their
+predecessors, with squared lengths $d_i$. At a tie any such choice
+works. Write $M_j=\sum_{i\le j}\Z v_i$. Let $\widetilde M_j$ be all lattice points in the real
+span of $M_j$. Saturation means $\widetilde M_j=M_j$.
+
+\begin{lemma}\label{sat}
+For each of the nine lists the first four sections $M_j$ are saturated.
+In rank five the only possible enlargement adds the coset of
+$\tfrac12(v_1+\cdots+v_5)$.
+\end{lemma}
+\begin{proof}
+Represent a nonzero coset of the saturation by $x=\sum a_i v_i$ with
+$|a_i|\le 1/2$. Put $k=\max\{i:a_i\ne0\}$. For each $a_i\ne0$ the
+$k$th coordinate in $x-\operatorname{sgn}(a_i)v_i$ is nonzero. Thus
+$Q(x-\operatorname{sgn}(a_i)v_i)\ge d_k\ge d_i$. Expanding gives
+Watson's identity \cite[Proposition 2.1]{Martinet},
+\[
+ 0\le\sum_{a_i\ne0}|a_i|
+ \bigl(Q(x-\operatorname{sgn}(a_i)v_i)-d_i\bigr)
+ =\left(\sum_i|a_i|-2\right)Q(x).
+\]
+Support of size at most four therefore forces four half-coefficients
+and equality throughout. The four associated $d_i$ must be equal.
+In our lists there are one or two shortest pairs. If there are two,
+the first two minima agree and four equal minima are impossible. If
+there is one, the next occupied value is less than $4d_1$, so it gives
+$d_2$. It has fewer than four pairs. Again four equal minima are
+impossible.
+
+Thus every nonzero coset needs all five coordinates. For an element
+of odd prime order $p$, average the sum of absolute reduced coefficients
+over its nonzero multiples. Each coordinate contributes
+$(p+1)/(4p)$, giving less than two in total. An order-four element
+would double to all halves, so its own absolute coefficients would
+all be $1/4$. This too is impossible. The finite quotient therefore
+has exponent dividing two. A nonzero class needs all five coordinates, so the
+only possible nonzero element is the indicated half-sum.
+\end{proof}
+
+\op{Testing the enlargement.}
+If $d_1+\cdots+d_4<3d_5$, the mean of the squared lengths of the
+signed half-sums is below $d_5$. Otherwise we test all 16 choices
+up to overall sign. It suffices to find one with squared length
+strictly less than $d_5$, since its fifth coordinate is nonzero.
+For a box of entries we bound that one value above on the entire
+box. We require this exclusion on every final branch that survives
+the necessary checks on vectors with integral coordinates. The test
+succeeds in all these cases.
+
+
+\pg
+\section{Testing entries that a short list can miss}
+\op{First deficit.}
+Subtract the list of $M_j$ from the requested list, retaining each
+multiplicity. Its earliest remaining value is $s=d_{j+1}$ by
+Lemma~\ref{sat}. If the residual were empty before rank five, we would
+stop as undecided. This never happens. Adjoin a diagonal entry $2s$
+to $H$ and let $u_i=2\ip{v_i}{v_{j+1}}$. The two sums
+$v_{j+1}\pm v_i$ give $|u_i|\le d_i$. If $d_i+s>L$ both could be
+absent and the observation alone would give no integrality.
+
+\op{A small test set.}
+Start with the $3^j$ vectors $(x,1)$ with $x\in\{-1,0,1\}^j$.
+Each has squared length affine in the undetermined entries, with
+integer constant and slopes $0,\pm1$. The entries include any still
+free in the old block. Subtract a test vector from the current budget
+as soon as its length becomes constant and at most $L$. Reject an
+excess or a value below $s$. All test vectors are distinct up to sign.
+
+\begin{lemma}\label{box}
+After finitely many branches we have points and open boxes. In each
+box every remaining test involving just one variable has value
+strictly greater than $L$ throughout the box.
+\end{lemma}
+\begin{proof}
+For each free entry $u$ take the lowest one-variable test of each
+available sign, say $a+u$ and $b-u$. If either attains a value through
+$L$, then $u$ is an integer. Try every such integer allowed by the
+current interval and counts, substitute, and start again with fewer
+variables. Otherwise impose
+\[
+                       L-a<u<b-L ,
+\]
+using only the inequalities for signs present. This step alone does
+not change which tests involve one variable. Pass down the entries in
+a fixed order, branching on the first that attains a value. If none
+does, retain the resulting open box. The two individual tests
+$v_{j+1}\pm v_i$ put every still free new entry strictly inside
+$[-d_i,d_i]$. Older open intervals stay open.
+\end{proof}
+
+We may choose the first nonzero new product determined on a branch
+positive. Indeed the sign of $v_{j+1}$ exchanges the two signs of its
+new products simultaneously. The test set is preserved up to overall
+negation. At this step every previously \emph{assigned} new product
+is zero. Unassigned new products may change sign. For each one
+the two missing-value tests are interchanged, since the small cube
+is symmetric under $x\mapsto -x$ and this change preserves the
+old block. Thus earlier decisions and the order of slots are unchanged.
+The resulting bases need not be canonical.
+
+\op{The first step for P.}
+In $\Pp$, adjoin $v_2$ of norm $10$ to $v_1$ of norm $8$.
+Then $18\pm u_1$ both occur through $29$. The two copies cannot
+both equal $18$ as there is only one pair there. This is a case
+where the multiplicity enters before any ellipsoid search.
+
+
+\pg
+\subsection*{Finishing the open boxes}
+The following test handles correlated real entries, including a free
+product already present at rank four. A vector is called new if its
+last coordinate is nonzero. Use its sign with last coordinate positive.
+
+\begin{lemma}\label{corner}
+Suppose all corner matrices of an open box are positive definite.
+Every new vector of squared length at most $L$ at any interior point
+occurs in one of the corner ellipsoids through $L$. If its squared
+length varies over the box, it is strictly below $L$ at some corner.
+\end{lemma}
+\begin{proof}
+For each integer vector its value is affine. The value at an interior
+point is a convex combination of \emph{all} corner values with positive
+coefficients. In the nonconstant case it lies strictly between their
+minimum and maximum.
+\end{proof}
+
+Use the following rules, starting again with the budget after the old
+section. The smaller test set was used to generate candidates. It must
+not be charged twice.
+\begin{enumerate}
+\item Enumerate the corner ellipsoids. Subtract the constant new
+vectors from the budget once, using the first corner. Reject a count
+excess or a value below $s$.
+\item Retain each distinct varying new vector found below $L$ at some
+corner, omitting the one-variable tests known to miss. Compute the
+open interval between its extreme values. An upper endpoint at most
+$s$ excludes the branch.
+\item Below rank five we pass a box on only if no such interval can
+supply even one residual value. At a true solution every varying
+vector must then have length above $L$. All compatible matrices have exactly
+the same partial list. Keep the intervals for the entries themselves.
+\item At rank five rule out the half-sum extension and try to assign
+every residual occurrence to a distinct varying vector whose interval
+contains it. The entries may be shared between many vectors. Allowing
+the intervals to act independently only makes assignment easier.
+\end{enumerate}
+
+Process lengths in increasing order, giving each to an available
+interval with earliest upper endpoint. If a solution uses a different
+interval, exchange the two assignments. Any later length in the
+earlier-ending interval fits the other one, which already contains the
+present length. This proves the rule also for repeated lengths.
+
+Every terminal open box fails this necessary assignment or is rejected
+earlier. A nonpositive corner needed for enumeration, an ambiguous
+earlier list or a possible final assignment would stop the proof.
+For a point we simply enumerate its ellipsoid, test the list and use
+the signed half-sum test at rank five. Each terminal survivor has
+its complete list checked again. Failed positive definiteness
+rejects a point.
+
+
+\pg
+\section{Arithmetic of the finite calculation}
+\op{Ellipsoids.}
+All enumerated matrices are integral with even diagonal. For each,
+successive completion of squares writes
+\[
+ c\,xHx^t=\sum_{i=1}^n w_i(p_ix_i+q_i(x_{i+1},\ldots,x_n))^2
+\]
+with integer linear $q_i$ and positive integers $c,w_i,p_i$. Reject a
+nonpositive pivot at a point. In reverse order, if the unused allowance
+is $D$ out of $2cL$, try all integers $x_i$ satisfying
+$|p_ix_i+q_i|\le\lfloor\sqrt{D/w_i}\rfloor$. For the new part of a
+section start with $x_n\ge1$. An exact integer square root retains
+boundary vectors.
+
+\op{Identification.}
+To test $H=UGU^t$, try as row $i$ of $U$ every integer $x$ with
+$xGx^t=H_{ii}$. Keep the prescribed pairings with the rows already
+chosen. The determinants must agree, in which case any success has
+$|\det U|=1$. This checks both separation and identification. With
+$H=G$ on the quartet members it gives only $I,-I$. A nontrivial
+orthogonal sum would also allow an independent sign on one summand.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+List & $n_3$ & $n_4$ & $o_4$ & $p_5$ & $o_5$ & Bases & Classes\\
+\midrule
+$\Pp$ & 29 & 1087 & 0 & 18262 & 6529 & 16 & 6\\
+$\Ss{1}$ & 37 & 298 & 0 & 4216 & 1356 & 22 & 6\\
+$\Ss{2}$ & 61 & 724 & 0 & 6413 & 1880 & 7 & 5\\
+$\Ss{3}$ & 9 & 118 & 0 & 712 & 448 & 18 & 6\\
+$\Ss{4}$ & 12 & 7 & 0 & 116 & 92 & 5 & 5\\
+$\Ss{5}$ & 9 & 167 & 0 & 14568 & 5159 & 5 & 5\\
+$\Ss{6}$ & 51 & 4146 & 188 & 468815 & 244148 & 19 & 10\\
+$\Ss{7}$ & 28 & 1228 & 61 & 262256 & 125997 & 8 & 5\\
+$\Ss{8}$ & 41 & 848 & 3 & 80806 & 37538 & 15 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $n_j$ counts partial bases entering the next step. The columns
+$p_j,o_j$ count points and open boxes, respectively, after the small
+tests at rank $j$ and before the ellipsoid check. The next column counts
+surviving labelled bases. The final column is the number of isometry
+classes with the entire prescribed list through $L$.
+
+\op{Reproducing these numbers.}
+With Python 3.10 or newer run \texttt{python -I -B inverse.py P}.
+This recovers the six classes using only the lengths in
+\texttt{lists.txt}. Replace \texttt{P} by \texttt{all} for the nine lists
+from Section 2 and Appendix~\ref{inputs}. For a separate comparison
+with the proposed representatives, run
+\texttt{python -I -B check.py --json}. This includes a basis change
+for every survivor. A different partition of the tests need only
+reproduce the last column.
+
+
+\pg
+\subsection*{Reading the cutoffs}
+Call the common spectrum of a quartet $T$ and the other classes in
+that row $E_1,E_2,\ldots$, numbered anew in each row. In Sections
+6 and 7 we prove the four spectra within each quartet agree at all
+lengths. The finite calculation gives the following further distinctions.
+
+\begin{table}[h]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrrrlrrl@{}}
+\toprule
+ & & &\multicolumn{2}{c}{Pairs at $L+1$}& &\multicolumn{2}{c}{Sharp indices}\\
+\cmidrule(lr){4-5}\cmidrule(l){7-8}
+List&$L$&Pairs&$T$&Others&Before&$b(T)$&$b(E_i)$ in order\\
+\midrule
+$\Pp$ & 29 & 34 & 1 & $2,5$ & 6 & $\mathbf{71}$ & $73,73$\\
+$\Ss{1}$ & 78 & 37 & 0 & $1,1$ & 6 & $\mathbf{75}$ & $431,431$\\
+$\Ss{2}$ & 78 & 36 & 0 & $2$ & 5 & $\mathbf{73}$ & $73$\\
+$\Ss{3}$ & 89 & 32 & 5 & $3,4$ & 5 & $\mathbf{73}$ & $71,73$\\
+$\Ss{4}$ & 63 & 41 & 6 & $7$ & 5 & $\mathbf{95}$ & $95$\\
+$\Ss{5}$ & 147 & 37 & 0 & $1$ & 5 & $\mathbf{75}$ & $75$\\
+$\Ss{6}$ & 90 & 30 & 4 & $1,1,1,1,1,2$ & 5 & $\mathbf{65}$ & $67,69,67,67,69,65$\\
+$\Ss{7}$ & 45 & 32 & 0 & $1$ & 5 & $\mathbf{65}$ & $65$\\
+$\Ss{8}$ & 38 & 35 & 0 & $2,2$ & 6 & $\mathbf{71}$ & $81,81$\\
+\bottomrule
+\end{tabular}
+\caption{The Pairs column counts the common list through $L$. The Before column counts the
+classes still agreeing after $b(T)-1$ positive eigenvalues.}
+\label{results}
+\end{table}
+
+For any two unequal lists in the same row, take the first squared
+length $r$ with different counts $a,b$ of pairs. If there are $c$
+pairs strictly below $r$, their sorted eigenvalue lists first differ at
+\[
+                           2(c+\min(a,b))+1 .
+\]
+Take the maximum of this expression over the other lists in the row.
+It is necessary, since a list attaining that maximum agrees up to one
+earlier. It is sufficient, since it includes a position strictly beyond
+the common pairs through $L$. Any competitor agreeing that far must
+therefore give exactly the prescribed list through $L$, and we have
+already found all those classes.
+
+\op{Two checks on the convention.}
+In $\Ss3$ the two rivals have three and four pairs at $90$. The latter
+agrees through $72$ eigenvalues. The former separates from both at
+$71$, so $b(E_1)=71<b(T)=73$. In $\Ss1$ both rivals have just one
+pair at $79$. They agree with each other through $159$, giving $214$
+pairs there in total on each list. At $160$ they have two and one,
+respectively. This gives $2(214+1)+1=431$. Section~\ref{sec:delay} explains this agreement.
+
+The nine starting lists differ within their common ranges. The gcd
+of the occupied integer norms in each is one. All the displayed
+lattices take integer values, so the $27$ spectra are distinct even
+up to overall scale. Each of the eighteen $E_i$ has a one-class
+fibre. This proves the numerical assertions of Theorem~\ref{main}
+once the all-length identities are established.
+
+
+\pg
+\section{The quartet P and its two weights}
+Call two lattices \emph{linked} if they can be placed in a common
+Euclidean space of any finite dimension so that each orbit of a finite orthogonal group
+meets them in equal numbers of points. Equivalently there is a
+bijection using elements of that group point by point. Allow a
+different placement and group for each comparison.
+
+For coordinates $(x,y,r,s,z)=(x_1,x_2,x_3,x_4,z)\in\Z^5$ put
+\[
+ A=x^2+3y^2+12z^2,\qquad B=3r^2+13s^2,\qquad Q_t=(tA+B)/16 .
+\]
+We use $t>0$. Section 2 is $t=7$. As in \cite{small}, $L_i$ for
+$\{i,j,k\}=\{2,3,4\}$ has the conditions
+\[
+ x_1\equiv x_2\equiv x_3\equiv x_4\pmod4,\qquad z\equiv x_1\pmod2,
+ \qquad x_1+x_i-x_j-x_k\equiv4(x_1-z)\pmod{16}.
+\]
+In $F$, write the coordinates as $(X,Y,b'+4h,b',Z)$ with $h$ integral.
+Require
+\[
+ Z\equiv h\pmod2,\qquad
+ (X,Y)\equiv(h-2b'-2Z,h+2b'-2Z)\pmod8.
+\]
+The indices are $4^3\cdot2\cdot4=512$ and $4\cdot2\cdot8^2=512$.
+The row bases in \texttt{examples.json} satisfy these congruences,
+have determinant of absolute value $512$ and give the matrices in
+Section 2 by direct multiplication.
+
+\op{Three sign changes.}
+For $L_i\to L_j$, if $x_1$ is even, negate $x_i,x_j$.
+The common residue modulo four is preserved and the new left side
+of the last congruence for $L_j$ is the old one for $L_i$.
+If $x_1$ is odd, negate $z$ just when $x_j-x_i\equiv4\pmod8$.
+The two left sides differ by $2(x_j-x_i)$ and negating an odd $z$
+changes the right side by $8$ modulo $16$. These rules invert one
+another and use the finite group of sign changes.
+
+\op{Two more links.}
+The following version of the map to $F$ treats $L_3,L_4$ together.
+Take $\sigma=1$ for $L_3$ and $\sigma=-1$ for $L_4$. Write
+\[
+ x=a+3k,\qquad y=a-k,\qquad r=b+4h,\qquad s=b.
+\]
+The congruences become
+\[
+ k\equiv h\pmod2,\qquad a\equiv b+k\pmod4,\qquad
+ z\equiv b-\sigma h-k\pmod4.
+\]
+Indeed the left side in the modulus-$16$ condition is $4(k+\sigma h)$.
+The two forms are
+\[
+ A=4a^2+12k^2+12z^2,\qquad B=(4b+3h)^2+39h^2 .
+\]
+
+
+\pg
+\subsection*{The change of placement}
+Keep $h$ fixed. For even $h$ take the linear isometry
+\[
+ E\colon\quad (X,Y,Z,b')=(2a,-2z,-k,-b-3h/2).
+\]
+It preserves $A,B$. The two target congruences modulo eight reduce
+to the stated ones for $a,z$ since $2h\equiv0\pmod4$. Conversely
+$X,Y$ are even and the inverse formulas give integers.
+
+For odd $h$ put
+\[
+ X=\sigma(a-3z),\qquad Y=\sigma(a+z),\qquad b'=b,\qquad
+ Z\in\{k,-k\},\quad 2Z\equiv h+2b-Y\pmod8 .
+\]
+Since $Y\equiv 2b-h\pmod4$, exactly one sign works. Also
+$X-Y=-4\sigma z\equiv-4b\pmod8$, as required. Conversely set
+$z=\sigma(Y-X)/4$ and $a=\sigma Y-z$. The target congruences give
+$z\equiv b\pmod2$ and $a-b$ odd. Choose $k\in\{Z,-Z\}$ by
+$k\equiv a-b\pmod4$. Then $z\equiv b-\sigma h-k\pmod4$.
+Uniqueness of the two sign choices proves inversion. The identity
+$X^2+3Y^2=4a^2+12z^2$ proves preservation of the two forms.
+
+Place $F$ by $E^{-1}$. The even map is now the identity. For odd $h$
+the change on the column $(a,z)^t$ is
+\[
+             \frac{\sigma}{2}
+       \begin{pmatrix}1&-3\\-1&-1\end{pmatrix}.
+\]
+It squares to $I$. On $k$ there is a sign choice, and on $4b+3h$
+there is a reflection. These operations commute and generate a
+finite group. This proves all five links and equality of the four
+joint multisets of $(A,B)$. The missing edge $L_2,F$ will be
+excluded for $t=7$ in Section 9.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(356,92)
+\linethickness{0.95pt}\color{accent}
+\qbezier[180](32,42)(59,55.5)(86,69)\qbezier[180](32,42)(59,28.5)(86,15)
+\put(86,15){\line(0,1){54}}
+\qbezier[180](86,15)(113,28.5)(140,42)\qbezier[180](86,69)(113,55.5)(140,42)
+\put(214,15){\line(1,0){54}}\qbezier[180](214,15)(227.5,42)(241,69)
+\qbezier[180](268,15)(254.5,42)(241,69)\put(268,15){\line(1,0){54}}
+\color{ink}
+\multiput(32,42)(108,0){2}{\makebox(0,0){$\bullet$}}\multiput(86,15)(0,54){2}{\makebox(0,0){$\bullet$}}
+\multiput(214,15)(54,0){3}{\makebox(0,0){$\bullet$}}\put(241,69){\makebox(0,0){$\bullet$}}
+\put(6,38){$L_2$}\put(148,38){$F$}
+\put(79,77){$L_3$}\put(79,1){$L_4$}
+\put(198,11){$A$}\put(236,77){$B$}\put(264,1){$C$}\put(330,11){$D$}
+\end{picture}\\[3pt]
+{\small\hspace{1em}Links in $\Pp$ at $t=7$\hspace{4.6em}
+Links in each $\Ss i$}
+\end{center}
+
+
+\pg
+\section{Eight quartets from two constructions}
+Each $\Ss i$ has members $A,B,C,D$. We first link the three
+vertices of a triangle and then use another metric description of $C$
+to attach $D$. Letters denoting vertices here are independent of the
+two forms in Section 6.
+
+\op{The triangle.}
+Let
+\[
+ J=\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad
+ V=\begin{pmatrix}aJ&bJ\\bJ&cJ\end{pmatrix}\oplus[h].
+\]
+On integral rows of length five use $Q(x)=xVx^t/k$. The following
+words give bases over $\mathbb F_3$. Each lattice consists of
+\emph{all} integral rows reducing into the indicated subspace.
+Leading zeros matter.
+
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.7pt}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}lrrlll@{}}
+\toprule
+ & $a,b,c,h$ & $k$ & $A$ & $B$ & $C$\\
+\midrule
+$\Ss{1}$ & $4,1,7,3$ & 1 & \texttt{10111 01101} & \texttt{10020 01101} & \texttt{10210 01101}\\
+$\Ss{2}$ & $4,1,7,27$ & 1 & \texttt{10002 01102 00011} & \texttt{10001 01100 00011} & \texttt{10002 01101 00011}\\
+$\Ss{3}$ & $5,1,8,3$ & 1 & \texttt{10111 01100} & \texttt{10021 01100} & \texttt{10211 01100}\\
+$\Ss{4}$ & $5,1,8,3$ & 1 & \texttt{10101 01102 00011} & \texttt{10102 01101 00011} & \texttt{10102 01100 00011}\\
+$\Ss{5}$ & $5,1,8,39$ & 1 & \texttt{10211 01100} & \texttt{10021 01100} & \texttt{10111 01100}\\
+$\Ss{6}$ & $5,1,8,39$ & 1 & \texttt{10102 01101 00011} & \texttt{10102 01100 00011} & \texttt{10101 01102 00011}\\
+$\Ss{7}$ & $5,2,8,6$ & 2 & \texttt{10212 01101} & \texttt{10022 01101} & \texttt{10112 01101}\\
+$\Ss{8}$ & $5,2,8,18$ & 2 & \texttt{10020 01001 00111} & \texttt{10012 01001 00111} & \texttt{10021 01001 00111}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{orbit}
+Let a finite orthogonal group preserve an ambient lattice. Suppose
+two sublattices are inverse images of subsets in a common invariant
+finite quotient. If the subsets meet each orbit of the quotient in
+the same number of elements, the lattices are linked.
+\end{lemma}
+\begin{proof}
+Any orbit upstairs maps onto a quotient orbit with equal fibre size
+at every point by equivariance. Multiply each of the two counts by
+that size.
+\end{proof}
+
+Use the same element of $\Aut J$ on both two-coordinate blocks,
+and an independent sign on the final coordinate. This gives $24$
+elements and preserves $V$ even as its four parameters vary.
+For each row of the table the three subspaces have equal counts on
+every orbit modulo three. To verify this, list the ordered pairs of
+length-two rows with pairing one for $J$, giving the twelve maps.
+The six individual rows are $(1,0),(0,1),(1,-1)$ and their negatives,
+by completing a square. For each of the $9$ or $27$ words in a
+subspace, tally its lexicographically least image under the $24$
+maps, including the zero word. The three tallies agree in each row.
+Lemma~\ref{orbit} proves all three links.
+
+
+\pg
+\subsection*{The edge from C to D}
+Use $y\in\Z^4$, $l\in\Z$, a positive definite symmetric matrix $X$
+and a positive number $m$. A nonzero binary covector $\phi$ and
+a binary row $b$ with $\phi(b)=1$ define the lattice
+\[
+ y-lb\in 2K,\qquad K=\{w\in\Z^4:\phi(w)=0\pmod2\},\qquad
+ Q(y,l)=\tfrac14(yXy^t+ml^2).
+\]
+Use the $0,1$ lift of $b$. Its choice as an integer vector is part of
+the definition. In the table $X$ is given by lower rows. Binary labels
+are numbers $\sum_{i=1}^4 2^{i-1}b_i$, and similarly for $\phi$.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+&$X_1$&$X_2$&$X_3$&$X_4$&$m$&$\phi$&$b_C$&$b_D$\\
+\midrule
+$\Ss{1}$ & $18$ & $0,20$ & $9,1,41$ & $-9,-10,-5,131$ & 9 & 1 & 9 & 11\\
+$\Ss{2}$ & $6$ & $0,20$ & $-3,1,38$ & $-3,10,2,47$ & 81 & 1 & 11 & 9\\
+$\Ss{3}$ & $18$ & $0,28$ & $9,-5,43$ & $-9,14,-7,187$ & 9 & 1 & 9 & 11\\
+$\Ss{4}$ & $18$ & $-9,19$ & $-9,8,43$ & $9,-1,-5,43$ & 9 & 1 & 9 & 5\\
+$\Ss{5}$ & $28$ & $-1,28$ & $-11,11,85$ & $-11,11,-32,85$ & 117 & 5 & 9 & 6\\
+$\Ss{6}$ & $6$ & $0,28$ & $-3,-5,40$ & $-3,14,-1,67$ & 117 & 1 & 9 & 11\\
+$\Ss{7}$ & $14$ & $5,14$ & $2,2,26$ & $1,1,13,47$ & 9 & 5 & 14 & 9\\
+$\Ss{8}$ & $6$ & $-3,11$ & $0,1,20$ & $0,1,-7,20$ & 27 & 5 & 11 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each row there is an integral isometry $U$ of $X$ with
+$b_C U\equiv b_D\pmod2$. The file \texttt{examples.json} gives
+the matrices, checked by $UXU^t=X$ and the indicated congruence.
+There is no condition that $U$ fix $\phi$.
+
+For even $l$, membership amounts to $y$ even and
+$\phi(y/2)\equiv l/2\pmod2$. These parts agree identically.
+For a fixed odd $|l|$, start with any $y\equiv b\pmod2$.
+Precisely one sign of $l$ works, since changing it alters
+$\phi((y-lb)/2)$ by one modulo two. Send $y$ to $yU$ and choose
+that unique sign on the target. This is a bijection under the finite
+group generated by $U$ on the positive definite four-space and sign
+change on the line. Hence $C,D$ are linked.
+
+\op{Identifying the shared vertex.}
+For the triangle, the supplied bases $R$ have the indicated reductions
+and absolute determinants $3^{5-e}$ for subspace dimension $e$.
+They satisfy $2RVR^t=kH$. For the last edge the bases $W$ satisfy
+the congruences, $|\det W|=32=[\Z^4:2K]$, and
+$W(X\oplus[m])W^t=2H$. The two tests at $C$ use literally the same
+$H$. Thus each vertex denotes a single lattice. This finishes the
+proof of Theorem~\ref{main}.
+
+\op{Integral inner products.}
+At these scales the condition is that every entry of $H$ be even.
+In $\Pp$ only $L_3$ passes. For $\Ss1$ through $\Ss6$ precisely
+$A,B,C$ pass. For $\Ss7,\Ss8$ only $D$ passes. The inverse result
+shows that these counts include every lattice in the respective
+fibres.
+
+
+\pg
+\section{Why some links are impossible}
+The map obtained by composing two orbit matchings uses only finitely
+many orthogonal transformations. Those transformations may generate
+an infinite group. To decide which links are actually possible, we
+need an obstruction valid even after changing the placements.
+
+\begin{lemma}\label{quart}
+If $J$ is a full Euclidean lattice in dimension five with shortest
+shell $S$, the $\Aut J$-invariant quartic
+$P(y)=\sum_{x\in S}\ip{x}{y}^4$ is not a multiple of $|y|^4$.
+\end{lemma}
+\begin{proof}
+Here count both signs. Let $m,m^*$ be the shortest squared lengths
+of $J,J^*$. For $k>0$ points of $J$ in the open ball of squared
+radius $m/2$ around $u$, the centroid identity gives
+\[
+ \sum_i |x_i-u|^2\ge \frac1k\sum_{i<j}|x_i-x_j|^2\ge (k-1)m/2 .
+\]
+Thus $\sum_{x\in J}(1-2|x-u|^2/m)_+\le1$. Integration over a
+fundamental region gives
+\[
+ \operatorname{covol}(J)\ge \frac{2V_5}7(m/2)^{5/2},\qquad
+ V_5=\frac{8\pi^2}{15}>\frac72 .
+\]
+Apply the same bound to $J^*$ and multiply. Then $mm^*<4$, so
+the pairing of any two shortest vectors of the two lattices is
+$0$ or $\pm1$.
+
+Put $N=|S|$. If $P$ were radial, taking Laplacians once and twice
+would give
+\[
+ \sum_{x\in S}\ip{x}{y}^2=\frac{Nm}5 |y|^2,\qquad
+ P(y)=\frac{3Nm^2}{35}|y|^4 .
+\]
+At a shortest dual vector the two sums are equal, so $mm^*=7/3$.
+The first sum counts the nonzero pairings and equals $7N/15$.
+It is even, giving $30\mid N$.
+
+Normalize $S$ to unit length. For fixed $u$ in this set and
+$v\ne\pm u$ we have $|u\cdot v|\le1/2$ by minimality. Removing
+$\pm u$ from the two sums yields $3N/35-2\le (N/5-2)/4$.
+Hence $N\le42$ and $N=30$. The remaining 28 squared products have
+sum $4$ and sum of squares $4/7$, forcing them all to equal $1/7$.
+
+Choose one unit vector on each of the 15 lines. Their Gram matrix
+$G$ satisfies $G^2=3G$ by the second moment identity.
+The integral matrix $C=\sqrt7(G-I)$ then satisfies
+$C^2=14I+\sqrt7\,C$, impossible because its off-diagonal entries
+are $\pm1$.
+\end{proof}
+
+This is the shortest-shell moment argument from the theory of
+spherical designs, specialized here with its own volume estimate.
+For the general framework see \cite{Nebe}.
+
+
+\pg
+\section{The complete link graphs}
+Suppose a finite orthogonal group links two full lattices. One of
+its elements maps a full-rank sublattice of the first into the second,
+since a lattice cannot be covered by finitely many proper rational
+subspaces. After this change of placement the rational spans coincide.
+Call this common $\QQ$-vector space $V$. Take its stabilizer $K$
+in the given group.
+
+For $x\in V$ sum the two lattice indicators on its group images.
+The totals agree by orbit balance. Away from finitely many proper
+subspaces $V\cap g^{-1}V$ only $g\in K$ contribute. The two sums
+over $K$ are periodic under the full lattice
+$J=\bigcap_{g\in K}g(\Lambda_1\cap\Lambda_2)$. Every coset of $J$
+in $V$ avoids the exceptional subspaces at some point, for instance
+along a lattice direction outside all of them. Thus the sums over $K$
+agree everywhere in $V$. Outside $V$ both vanish. Consequently
+$K$ is itself a linking group and $K\subseteq\Aut J$.
+
+\op{Shell matrices.}
+For each model take rows indexed by squared lengths up to $R$.
+The columns in degree $d$ sum the degree-$d$ monomials over each
+shell, once per antipodal pair. Write $M_d$ for the matrix.
+A change of basis acts invertibly on the columns. A $K$-invariant
+polynomial gives the same sequence on both lattices by orbit balance.
+For $d=2,4$ there are $15,70$ columns.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& $R$ & Pairs & Joint & First & Last & Together\\
+\midrule
+$\Pp$ & 157 & 2363 & 58 & 70 & 70 & 137\\
+$\Ss{1}$ & 342 & 1509 & 59 & 70 & 70 & 139\\
+$\Ss{2}$ & 305 & 1131 & 59 & 70 & 70 & 139\\
+$\Ss{3}$ & 358 & 1147 & 59 & 70 & 70 & 139\\
+$\Ss{4}$ & 276 & 1850 & 59 & 70 & 70 & 139\\
+$\Ss{5}$ & 412 & 453 & 59 & 70 & 70 & 139\\
+$\Ss{6}$ & 307 & 666 & 59 & 70 & 70 & 139\\
+$\Ss{7}$ & 323 & 3949 & 59 & 70 & 68 & 137\\
+$\Ss{8}$ & 275 & 4493 & 59 & 70 & 68 & 137\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last three columns give quartic ranks for the first member of a
+tested pair, the last member and the horizontal concatenation.
+Each $R$ is an occupied length where the row count equals
+the last rank shown.
+Test $L_2,F$ in $\Pp$ and both $A,D$ and $B,D$ in every $\Ss i$.
+All single quadratic matrices have rank 15. The Joint column is
+explained in Section 10. Reduction modulo the prime $10007$ gives the
+displayed lower bounds. For $D$ in $\Ss7,\Ss8$ rational elimination
+also gives the upper bound $68$. The shared columns below give the
+other needed upper bounds.
+
+For each tested pair in $\Ss i$ the quartic column spaces intersect
+in dimension one. They share the column combination for $Q^2$.
+Since the first matrix is injective, the invariant quartic of
+Lemma~\ref{quart} would be radial. This excludes both links.
+
+
+\pg
+\subsection*{The missing edge of P}
+Here three quartic column combinations are shared, those for
+$A^2,AB,B^2$ in the coordinates of Section 6. They are independent
+by injectivity on $L_2$. The rank $137$ of the concatenation shows
+that these are all. The corresponding quadratic concatenation for
+$L_2,F$ has rank $28$, with common columns given by $A,B$.
+Indeed a common multiset of pairs $(A,B)$ implies all these equalities
+even when the total norm has ties.
+
+\begin{prop}\label{miss}
+There is no link between $L_2$ and $F$ at $t=7$.
+\end{prop}
+\begin{proof}
+Place $L_2$ in its given coordinates, and suppose there were a group
+$K$ as above. On $L_2$ the invariant quartic must be a quadratic
+polynomial in $A,B$, and it is nonradial. Restrict to the unit sphere
+for $Q_7$. Write $p=7A/16$, the squared norm of projection to the
+ternary summand. The quartic is now a nonconstant polynomial of
+degree at most two in $p$.
+
+For any $g\in K$, equality of the two polynomials in $p(gx),p(x)$
+forces either $p(gx)=p(x)$ or $p(gx)+p(x)$ constant on that sphere.
+Indeed the difference factors, and after homogenizing with $Q_7$
+one factor must vanish identically. The second alternative cannot
+occur. The operator of the complementary expression $cQ_7-p$ would
+have eigenvalues $c-1,c$ with multiplicities $3,2$. It cannot be a
+rank-three projection. Thus $K$ preserves both summands.
+
+Its action on the binary part is rational because the rational span
+of $L_2$ is $\QQ^5$. A determinant-one element for $3r^2+13s^2$ has
+trace $2u$ with $u^2+39v^2=1$ for rational $u,v$. Finite order makes
+its rational trace an algebraic integer of absolute value at most
+two. Values $0,\pm1$ would require $v^2=1/39$ or $1/52$.
+Hence every rotation is $\pm I$. If any reflection occurs, every
+other reflection differs from it by a sign. There are therefore two
+invariant perpendicular lines in the binary part. For a reflection
+use its two eigenspaces. For a group of scalars use any orthogonal
+pair of lines.
+
+The squares of the projections to these lines and to the ternary
+part give three independent invariant quadratics. Injectivity on
+$L_2$ would give three independent common columns, contradicting the
+quadratic intersection dimension two.
+\end{proof}
+
+Thus the two graphs drawn in Section 6 are exact. In particular a
+finite group link is not transitive, even within a single four-class
+fibre of indecomposable lattices.
+
+
+\pg
+\section{Which quartets move?}
+Work in the space of positive definite forms, using an integral
+basis at each member. For several members to remain isospectral
+near a given tuple, the sums of their new squared lengths over
+corresponding \emph{old} shells must be equal. Indeed, for any
+finite number of shells a small relative perturbation keeps each
+in its own disjoint interval. No other vectors enter these intervals,
+by the same relative bound.
+
+For four members, equate the sums for the first with those for each
+of the other three. This gives linear equations in $60$ parameters,
+with one block of $15$ columns per member. Row blocks use the
+quadratic matrices of Section 9 with opposite signs. The Joint
+column records their ranks. The following conclusions use the fact
+that a single member's matrix has full column rank. Two forms near
+that member that agree spectrally must be identical in the chosen
+basis.
+
+\begin{prop}\label{move}
+In a neighbourhood of the given four forms, every isospectral
+deformation of $\Pp$ varies the two coefficients of $A,B$ together
+on all members. For every $\Ss i$ the only such deformations
+multiply all four forms by one scalar. The triangles $A,B,C$ alone
+admit exactly the four parameters of $V$ locally.
+\end{prop}
+\begin{proof}
+The ranks $58$ and $59$ leave at most two and one directions,
+respectively. Both coefficient directions in $\Pp$ really work by
+Section 6, and common scaling always works. On the triangles the
+rank for three members is $41$ out of $45$. The four independent
+directions given by $a,b,c,h$ work by the residue proof. These
+explicit linear spaces fill the respective kernels.
+\end{proof}
+
+\op{Passing to unmarked lattices.}
+If a sequence of spectra tends term by term to one of our full spectra,
+representatives of any sequence of competitors admit a convergent
+subsequence after basis changes. To see this, the shortest lengths
+are bounded below. Pass to a subsequence with converging successive
+minima, allowing infinity, and with converging bounded greedy vectors
+in a common Euclidean space. The bounded vectors remain independent
+in the limit. Indeed, the lattice they generate has covolume bounded
+below by the volume of an embedded open ball in its span.
+The saturated section has bounded index over them for the same
+reason. Pass to one choice of the finite-index extension in their
+coordinates, possible since there are finitely many of bounded
+index. Its limit accounts for all bounded lengths, since the first minimum
+outside that section tends to infinity if any unbounded minima remain.
+
+
+\pg
+If the limiting section had smaller rank, it would still reproduce
+one of our prescribed lists through $L$. Its successive minima would
+give a proper section with empty residual list, excluded in Section 4.
+Consequently the limit has
+first deficit at every proper section. Hence it has
+rank five. It is one of the four members by the inverse theorem.
+This argument also works for convergence of just a fixed initial
+segment ending strictly beyond $L$, provided that segment fixes
+the complete list through $L$.
+
+Thus there cannot be a fifth class of isospectral tori arbitrarily
+near these fourfold spectra. Otherwise two of five competitors
+would approach the same member on a subsequence, contradicting
+single-member injectivity. Any four nearby distinct classes can
+similarly be ordered one near each given member.
+Proposition~\ref{move} therefore describes the actual nearby
+four-class spectra, after allowing isometry and scaling.
+
+\begin{cor}
+The first 71 positive eigenvalues suffice throughout some open
+interval of the family $Q_t$ containing $7$.
+\end{cor}
+\begin{proof}
+An extra competitor along $t\to7$ would have a limit giving the
+same 71 values at $7$. The argument above applies with $L=29$,
+since the list includes values strictly above $29$. Near each
+of the resulting four limits, compare with the known continuation
+of that member. The quadratic matrix already has rank $15$ through
+$29$ for each member of $\Pp$. Those shell sums are forced by the
+given values, so the two forms coincide. Distinctness persists since
+an integral isometry between forms in compact positive sets has
+bounded entries. We assert sharpness of $71$ only at $t=7$.
+\end{proof}
+
+\section{Beyond a neighbourhood}
+\begin{thm}\label{irr}
+For every positive irrational $t$ the entire spectrum of $Q_t$ on
+$L_2$ has exactly the four classes of Section 6. They have the same
+link graph as at $7$ and automorphism groups $\{\pm I\}$.
+The same conclusions hold outside a locally finite set of positive
+rational parameters. No exceptional set is needed for equality of
+the four lists.
+\end{thm}
+
+\op{A joint recovery fact.}
+Suppose a pair of rational forms $A',B'$ on $\Z^5$ has the same
+multiset of ordered pairs of values as $A,B$ on $L_2$. The rational
+form $(7A'+B')/16$ is positive definite. It is positive on nonzero
+rational vectors, hence semidefinite by density, and a singular
+rational matrix would have a nonzero rational kernel vector.
+
+
+\pg
+By the classification at $7$ align this form with one of the four
+known members. The sums of $A'$ on the old shells are the sums of
+$A$ there. By the rank-$15$ test this gives $A'=A$ in the aligned
+basis, and then $B'=B$ also.
+
+\begin{proof}[Proof of Theorem~\ref{irr}]
+For $t$ irrational each observed length has a unique decomposition
+$(ta+b)/16$ with rational $a,b$. Use the values on a basis and on
+its pairwise sums to express any competitor as
+$(tA'+B')/16$ with rational forms. Uniqueness gives equality of
+the entire joint lists, including repetitions. Joint recovery
+applies. Any integral isometry or automorphism also specializes at
+$7$, proving separation and the stated automorphism groups.
+
+Now suppose extra competitors occur for infinitely many distinct
+parameters in a compact subinterval of $(0,\infty)$. Take a
+converging parameter subsequence. The compactness argument of
+Section 10 applies also at a limit parameter where the fibre is
+unknown. Indeed a lattice of rank at most four has $O(R^4)$
+vectors in the ball of radius $R$ by packing, while a full lattice
+has at least a positive constant times $R^5$ by including an
+integer box in that ball.
+
+In converging bases the lengths of basis vectors and their sums
+are bounded. Each can only come from finitely many vectors of
+the known family, uniformly positive definite on the compact
+interval. Pass again to a subsequence. The competitor matrices
+are evaluations of a single rational pair $A',B'$.
+For any fixed vector, comparisons on the other side now involve
+only finitely many vectors, by the same uniform bound on both
+sides. Two different affine functions can meet only once.
+Consequently each profile has exactly the same multiplicity on
+both sides. Joint recovery contradicts the supposed extra classes.
+An infinite sequence of exceptional integral isometries is ruled
+out in the same way by passing to a fixed matrix and specializing
+at $7$.
+
+Finally group the finitely many joint profiles used in the
+degree-two and degree-four calculations at $7$ by their old
+lengths. Except at a locally finite set of rational parameters,
+none of these profiles can share a new length with a profile of
+a different old length. Indeed on any compact subinterval only
+finitely many profiles can collide with those selected. Sum over
+the new shells in each old group. These sums give the very same
+matrices used in Proposition~\ref{miss}. The proof there applies
+with $p=tA/16$ on the new unit sphere. All the positive links
+persist by construction.
+\end{proof}
+\pg
+\subsection*{The graph at every parameter}
+One can remove the exceptional set in Theorem~\ref{irr} for
+comparisons \emph{between the four displayed members}. We record
+the sharper statement separately because the link calculation,
+unlike the proof of Theorem~\ref{irr}, uses a bound for theta series
+of cosets. Its proof and finite checks are in the supplement
+\emph{Finite group links in a family of four tori}
+(\texttt{all-links.pdf}).
+
+\begin{thm}\label{allgraph}
+On the labels $L_2,L_3,L_4,F$ the link graph of $Q_t$ has exactly
+five edges, with $L_2,F$ missing, except at the six parameters
+in Table~\ref{six}. There it is complete. The table gives all
+isometries between different labels, and off the table every member
+has automorphism group $\{\pm I\}$.
+\end{thm}
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+$t$ & Isometric labels & Classes among four & Orders in label order\\
+\midrule
+$1/3,\ 39$ & $L_4,F$ & 3 & $2,4,2,2$\\
+$1,\ 13$ & $L_2,L_3,F$ & 2 & $2,2,8,2$\\
+$3,\ 13/3$ & $L_2,L_4$ & 3 & $2,4,2,2$\\
+\bottomrule
+\end{tabular}
+\caption{Isometries among the four members. The last column gives
+automorphism group orders. For $t=13$ see also \cite{small}.}
+\label{six}
+\end{table}
+
+\op{How to test the table.}
+The two ends of the ray force an isometry to preserve the
+ternary and binary summands separately. A compact middle interval
+remains. For each of five independent vectors every possible image
+must lie in one of two finite ellipsoids, by linearity of its
+squared length in $t$. This part takes just the two short programs
+\texttt{symmetry.py} and \texttt{arithmetic.py} with the given bases.
+At each merger the missing link follows by replacing one endpoint
+by an isometric member.
+
+\op{How to exclude the link elsewhere.}
+Keep the two lengths $A,B$ separate in the quartic calculation.
+In a modular calculation, 462 rows suffice after eliminating those
+in the span of rows at componentwise smaller costs. Ties between
+retained rows can occur at only finitely many parameters. In four
+cases we match individual quartic values on a shell in addition to
+their sums. The supplement proves the reduction and gives the tests.
+
+Neither the table nor the link calculation rules out an additional
+competitor at an exceptional parameter of Theorem~\ref{irr}.
+The cutoff and recovery arguments below do not require
+Theorem~\ref{allgraph}.
+
+
+\pg
+\section{Delaying the first disagreement}\label{sec:delay}
+There is a reason for the large cutoff $431$ in $\Ss1$. In the
+matrices $E_1,E_2$ in Appendix~\ref{app:rivals} write the variables
+as $(x,y,z,r,s)$. Add $\tau r^2$ to both squared lengths, $\tau\ge0$.
+Denote the resulting forms by $Q_+,Q_-$, respectively. Put
+$D=160+4\tau$ and let $N$ be the number of \emph{nonzero vectors}
+of $Q_-$ of squared length at most $D$, counting both signs.
+
+\begin{thm}\label{delay}
+For every real $\tau\ge0$ these two tori have the same volume and
+agree through exactly $N$ positive eigenvalues. Each has a one-class
+fibre and sharp index $N+1$, even with volume prescribed. The
+frequency lattices have only the automorphisms $\pm I$. Moreover
+\[
+                 N\sim\frac{17\pi^2}{486\sqrt2}\,\tau^2
+                    \qquad(\tau\to\infty).
+\]
+\end{thm}
+
+\op{Locating the difference.}
+Set $u=y+z$, $v=y-z$, so $u,v$ range over integers of the same
+parity. Completing squares gives
+\begin{align*}
+ Q_\pm={}&20(x+r/4+s/20)^2+
+ 18(u-r/4\mp s/2)^2+9(v-r/2)^2\\
+ &+(243/8+\tau)r^2+729s^2/20-rs .
+\end{align*}
+Both forms become $20X^2+18U_\pm^2+9V^2$ plus the same binary
+form in $r,s$ under unitriangular substitutions in $(x,u,v,r,s)$.
+Thus the determinants agree. At fixed $r,s$ the
+choice $u'=u-s$ takes the plus square to the minus square. For even
+$s$ leave $v$ alone. For odd $s$ and odd $r$ also send $v$ to $r-v$.
+For $4\mid r$ use $u'=r/2-u$ instead, keeping $v$ fixed. Each is a
+bijection respecting parity.
+
+Only $r\equiv2\bmod4$ and odd $s$ remain. The last three terms
+are at least $(243/8-5/729+\tau)r^2$. Through $D$ this leaves,
+up to sign, $r=2$. Then $|s|\ge3$ costs too much already in the
+last three terms. For $s=1,-1$, with $x$ chosen optimally the lower
+bounds are $D$ and $D+4$ respectively. Equality at $D$ requires
+$x=-1$, $v=1$, and $u=1$ for plus or $u=0$ for minus. Only plus
+works. Thus there is exactly one extra pair for plus at $D$.
+
+At $\tau=0$ the common counts below $160$ are
+\[
+\begin{array}{c|rrrrrrr}
+(r,s)&(0,0)&(0,1)&(0,2)&(1,-1)&(1,0)&(1,1)&(2,0)\\
+\hline
+\text{pairs}&35&50&2&32&55&34&6
+\end{array}
+\]
+up to overall sign. Both forms have one pair at $160$ from $(1,1)$.
+This gives $N=430$. That pair in each lattice has squared length
+$160+\tau$ for every parameter. The calculations use the same
+ellipsoid bounds as in Section 5.
+
+The two spectra therefore first differ at position $N+1$. Multiplying
+both metrics by the same factor makes both tori have unit volume
+without changing that position. It remains to rule out any other torus
+with the given initial segment.
+
+\pg
+\subsection*{Recovering the only two possibilities}
+It suffices to classify all real lattices agreeing through
+$L=118+\tau$. The shared pair at $160+\tau$ guarantees that the
+first $N$ eigenvalues already include a value beyond $L$.
+The proof of Lemma~\ref{sat} applies to each list. The least value $20$ occurs
+once up to sign, then $27$ occurs twice.
+
+Let $K$ be the section $r=0$ of $Q_+$ in order $x,y,z,s$.
+Negate $y,z$ for $Q_-$ to give the very same section. In this order
+the twice Gram matrix and the columns of products with the last
+vector (coordinate $r$) are
+\[
+ H_K=\begin{pmatrix}
+40&0&0&2\\0&54&18&-18\\0&18&54&-18\\2&-18&-18&82
+\end{pmatrix},\qquad
+ b_+=\begin{pmatrix}10\\-18\\0\\4\end{pmatrix},\quad
+ b_-=\begin{pmatrix}10\\18\\0\\-5\end{pmatrix}.
+\]
+The lower bound in the completed squares excludes $|r|\ge2$
+through $L$. Thus the input consists of the pure list from $K$
+and the $r=1$ list shifted by $\tau$. In the latter each vector
+represents one pair. Here are the short pieces of the two unshifted
+lists, with multiplicities as before.
+\[
+\begin{array}{@{}ll@{}}
+r=0,\ \le75&20,27^2,36,41,47^4,50^2,56^2,59,63,68^2,72^3\\
+r=1,\ \le85&35,44,45,53,54,62^2,63,65,71,72^3,74,79,80^2,81,83,84
+\end{array}
+\]
+
+\op{Two small tests.}
+Apply the first-deficit rule to the first list through rank four.
+Every new norm $d$ satisfies $d+d_i\le75$, forcing integral
+products in $H$. Try $|b_i|\le d_i$, dropping one overall sign.
+Reject an excess for any of the $3^j$ small tests, then check all
+vectors in that section. The steps at $d=20,27,27,41$ leave
+$1,1,1,2$ bases. Both final bases fill the entire list and give
+$K$, with the option of reversing $y,z$ together.
+
+For the second test append a vector of squared length $35+\tau$
+outside $K$. Subtract the whole known pure part. Through $85+\tau$
+the individual sums and differences force integral $b_i$ because
+one sign occurs and $\tau$ cancels. More explicitly, their smaller
+value is $35+\tau+d_i-|b_i|$, which belongs to the shifted list
+because $d_i\le41$. Use the second list to test
+\[
+                   35+Q_K(w)+w b,\qquad w\in\{-1,0,1\}^4.
+\]
+Reject any excess of any value through $85$. Among $|b_i|\le d_i$
+only $b_+,b_-$ and their images by swapping $y,z$ survive up to sign.
+The swap is an isometry of $K$. Both tests are reproduced in
+\texttt{delay.py}.
+
+For $\tau>40$ the list through $75$ is pure. Hence every competitor
+has the saturated section $K$. Subtracting this entire section gives
+the first deficit $35+\tau$. The second test applies directly.
+
+\pg
+\subsection*{When the layers overlap}
+Suppose $0\le\tau\le40$ and $2\tau\notin\Z$. If two chosen vectors
+both have integer norms, the sum of the norms of their sum and
+difference is integral. If exactly one has shifted norm, the total
+is an integer plus $2\tau$. When both outputs are visible, they
+must therefore be both pure in the first case and both shifted
+in the second. For norms $a\le d$ in greedy order each output is
+at most $2a+d$.
+
+The first three choices $20,27,27$ consequently follow the pure
+test. The products are integral in $H$, so all combinations in
+their span are pure, using saturation. The next pure deficit is
+$41$. For $\tau>6$ take $41$ next. Both outputs against each of the
+first three are visible, since $2\cdot27+41\le L$.
+This gives $K$ and the second test applies.
+
+For $\tau<6$ the fourth choice is $35+\tau$. Its products with the
+first three are integral in $H$. The first has absolute value $10$,
+since $55\pm b_1$ must both occur in the shifted list before adding
+$\tau$. No vector of this section supplies $41$. A fourth coefficient
+$\pm1$ gives a noninteger value. The projected squared length off
+the first three coordinates is at least
+\[
+       35+\tau-10^2/(2\cdot40)-(27^2+27^2)/(2\cdot36)=13.5+\tau .
+\]
+Here $Q(x)=xHx^t/2$, the binary block of $H_K$ has least eigenvalue
+$36$ and $|b_2|,|b_3|\le27$. Thus coefficients of magnitude at least two
+cost more than $41$. Take $41$ fifth. Its products with the first
+three follow the pure test. Integer values through $75$ are pure.
+A nonzero fifth coefficient puts a vector outside the first four,
+so its norm is at least $41$. Thus the pure test applies to the
+first three vectors and the fifth, giving $K$. Every vector shorter
+than $35+\tau$ belongs to $K$, including the pair at $36$ when
+$\tau>1$. The second test now applies.
+
+In all these cases the index-two possibility is excluded by the
+mean of the half-sums, since the sum of the first four minima
+is below three times the last. An automorphism preserves $K$,
+spanned by the vectors of integer norm through $75$ here or by
+all vectors through $75$ when $\tau>40$. It therefore preserves
+$r$ up to sign and specializes to an automorphism at zero.
+
+The remaining $81$ cases $\tau=p/2$, $0\le p\le80$, are finite.
+Double squared lengths. Use first deficits through $236+p$.
+At each step $d+d_i\le236+p$ is checked, so all products in the
+doubled list's matrix are forced to be integers. Test the two signs,
+the small cube, positive definiteness and exact section counts.
+The half-sum mean suffices at rank five. Up to the sign of each new
+vector there are eight final bases, sixteen for $p=12$. They give
+precisely the two stated classes, each with two automorphisms.
+The script \texttt{delay.py} verifies these counts directly.
+
+\op{Growth of the index.}
+This proves the classification and the sharp index. To count $N$,
+the layers $r=\pm2$ contribute a bounded number and $|r|\ge3$
+contribute none. In layers $r=0,1,-1$ count points of a translate
+of $K$ through squared radius $(4-r^2)\tau+O(1)$. Dividing the
+four-ball volumes by $\sqrt{\det(H_K/2)}=486\sqrt2$ gives the
+leading term
+$\pi^2(4^2+2\cdot3^2)\tau^2/(2\cdot486\sqrt2)$, as asserted.
+The error is $O(\tau^{3/2})$ by bounding the boundary layer by
+the diameter of a fundamental parallelepiped.
+
+\pg
+\section{What happens before the 71st eigenvalue?}\label{sec:steps}
+
+Return to $\Pp$. Allow any real flat five-torus. The amount learned
+from one additional eigenvalue can depend on whether the volume
+is supplied.
+
+\begin{thm}\label{steps}
+Among tori agreeing with the first $m$ positive eigenvalues
+of $\Pp$, the number of isometry classes is
+\[
+\begin{array}{c|ccccccc}
+ m&57\text{--}60 &61\text{--}62&63\text{--}64&65\text{--}66&
+ 67\text{--}68&69\text{--}70&\ge71\\
+\hline
+ \#&16&14&13&9&7&6&4 .
+\end{array}
+\]
+At $m=55,56$ the possibilities consist of one closed interval
+and 65 further points. In particular the first $56$ eigenvalues,
+or any shorter list, leave uncountably many choices.
+If the volume of $\Pp$ is specified, exactly $55$ eigenvalues
+are needed to force its entire spectrum.
+\end{thm}
+
+\op{Counting with an unfinished last shell.}
+At cutoff $L=28$ or $29$ prescribe all the pair counts at
+squared lengths strictly below $L$, including zero counts in the
+gaps, then ask for at least one pair at $L$. Use an elementary bound for the possible ties. Balls of
+radius $\sqrt8/2$ about the points through $L$ have disjoint
+interiors. The ratio of the enclosing radius to this radius is at
+most $1+2\sqrt{29/8}<5$. Thus $5^5$ is a safe initial allowance
+at the last length.
+
+Here we can rule out the half-sum in advance. In rank two the form is
+\mbox{$8a^2+uab+10b^2$}, $|u|\le8$. Through $13$
+only $|a|,|b|\le1$ occur by completing squares. The mixed pairs
+have lengths $18\pm u$, so at most one of $11$ and $13$ occurs in this
+section. Thus $d_3\le13$. Only four pairs precede $16$, hence
+$d_5\ge16$. Now $d_1+d_2+d_3+d_4\le31+d_5<3d_5$.
+Section~3 applies before any deficit test.
+
+Repeat Sections 3--5 with this allowance, checking that every
+new basis norm is forced strictly before $L$. Count all vectors
+again at rank five. Require exact counts below $L$ and one or
+more hits at $L$. In a final open box apply the interval test to
+deficits below $L$ only. Test \emph{all} vectors at the corners.
+After eliminating impossible boxes, no nonconstant term has a
+corner below $L$. Thus no varying term in an open box can reach
+$L$ or less, and the constant terms decide acceptance throughout.
+The full calculation is in \texttt{transition.py}.
+
+The point calculations give $159$ bases at $28$ and $37$ at $29$.
+Here are the isometry counts for their integral matrices $H$.
+The column label is the number of pairs at $L$.
+\[
+\begin{array}{c|rrrrrrr|r}
+ L\backslash\text{pairs}&1&2&3&4&5&6&7&\text{total}\\
+\hline
+ 28&16&21&14&6&8&2&0&67\\
+ 29&0&2&1&4&2&6&1&16
+\end{array}
+\]
+At $29$ no open box survives. The first $56$ positions precede
+this length. Sum the columns from the required multiplicity on.
+Position $69$ requires exactly six pairs at $29$ and a hit at
+$30$. Section~2 then supplies the counts through and beyond $71$.
+
+\pg
+\op{The interval at $28$.}
+There are six open boxes, each with one free entry of $H$ and
+its transpose. They all give the same interval. A convenient
+representative, extended to $0\le t\le1$, is
+\[
+ H(t)=
+ \begin{pmatrix}
+ 16&5&3&1&5\\
+ 5&20&4&10&-7\\
+ 3&4&22&2&-11\\
+ 1&10&2&32&t-5\\
+ 5&-7&-11&t-5&34
+ \end{pmatrix}.
+\]
+Orient each interval in order of increasing \emph{endpoint}
+determinant. The calculation finds a single unimodular change
+of basis taking both ends to the displayed ends, for each box.
+It works in between by linearity. The endpoints already occur
+as distinct classes among the $67$.
+
+To check distinctness, enumerate both ends through $28$.
+The lists of pairs agree vector by vector except for one extra
+pair at each end. The extra pairs have lengths $28+t$ and $29-t$.
+Every other vector outside the common list costs at least $29$
+at both ends and hence throughout. The two lengths in $(28,29)$
+in the interior therefore recover $t$ up to $t\leftrightarrow1-t$.
+The determinant distinguishes these two choices whenever different,
+since
+\[
+ \det H(t)-3852576=-14112+8784t-6174t^2 .
+\]
+At an interior point the two nonintegral lengths rule out
+isometry to any of the $67$ classes.
+We have thus counted one interval and $67-2$ other points.
+
+\op{Using the volume.}
+All four target matrices have determinant $3852576$, and the
+frequency covolume is $\sqrt{\det H/32}$. Exactly four of the
+$67$ classes have this determinant. The last quadratic is strictly
+negative on the whole real line. Hence the volume with the first
+$55$ eigenvalues suffices.
+
+To prove sharpness, consider
+\[
+ K(t)=
+ \begin{pmatrix}
+ 16&2&6&1&1\\
+ 2&20&-4&-9&6\\
+ 6&-4&22&-4&-10\\
+ 1&-9&-4&32&t-1\\
+ 1&6&-10&t-1&32
+ \end{pmatrix},\qquad 0\le t\le1 .
+\]
+Both endpoint matrices are positive definite, hence so is every
+intermediate matrix. The determinant minus $3852576$ is
+$-1458+17784t-5880t^2$, with a zero in $(0,1)$.
+The endpoint lists through $27$ contain the same $27$ pairs at
+the same lengths as in $\Pp$, with one extra pair at the right
+endpoint. This pair has length $28-t$. Every other omitted pair
+costs at least $28$ at both ends. At the zero of the determinant
+difference the volume is correct, the first $54$ eigenvalues agree
+and the next is too small.
+
+\pg
+\appendix
+\section{Explicit recovery lists}\label{inputs}
+These are the complete positive lists through $L$ from which one
+can run the inverse argument without knowing any of the lattices.
+Use one copy per antipodal pair. The exponent attached to an integer
+means that many copies. The list for $\Pp$ appears in Section 2.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+& $L$ & Squared lengths\\
+\midrule
+$\Ss{1}$ & 78 & $20,27^{2},35,36,41,44,45,47^{4},50^{2},53,54,$\\
+ & & $56^{2},59,62^{2},63^{2},65,68^{2},71,72^{6},74,77^{3}$\\[3pt]
+$\Ss{2}$ & 78 & $20,24,32,35,38,41,42,44^{2},45,47^{2},50^{2},51,$\\
+ & & $56,59^{2},60^{2},62^{2},65,68^{2},69,71^{2},72^{3},74,77^{3},78$\\[3pt]
+$\Ss{3}$ & 89 & $27^{2},28,36,43,49,52^{2},55^{4},58,61,63,$\\
+ & & $64^{2},67,70^{2},72^{2},76^{2},79^{3},81^{2},85,88^{2}$\\[3pt]
+$\Ss{4}$ & 63 & $13,19,22,24,27^{2},28^{2},31^{2},33,36,40^{3},42,$\\
+ & & $43^{2},46,49,51^{3},52^{5},55^{6},58^{3},60^{2},61,63$\\[3pt]
+$\Ss{5}$ & 147 & $28,52,63,70,76,79,85,90^{3},91^{2},94,97,99,103,112^{2},$\\
+ & & $115,117^{2},118,121,127,130,133,135^{2},136,139^{2},142,144^{3},145^{2}$\\[3pt]
+$\Ss{6}$ & 90 & $24,28,40,46,49,52^{3},55,58,60,63,64,$\\
+ & & $67^{2},69,70,76^{2},78^{2},79^{2},82,85,87,88,90^{3}$\\[3pt]
+$\Ss{7}$ & 45 & $14,17,18,23^{2},26,27^{3},29,$\\
+ & & $32,35^{4},36^{3},38^{2},41,44^{6},45^{5}$\\[3pt]
+$\Ss{8}$ & 38 & $11,14,15,17,18,20,23^{2},$\\
+ & & $24^{2},26^{3},29^{4},32^{5},33^{6},35^{3},38^{4}$\\[3pt]
+\bottomrule
+\end{tabular}
+\end{center}
+
+\op{From a list to a test.}
+For example, the first two minima for $\Ss3$ have squared length
+$27$. Write $u$ for twice their product and choose $u\ge0$.
+The two new combinations have norms $54-u$ and $54+u$,
+both at most $81$. The first cannot be $27$ since both copies
+have been used. The list allows only $u=18$, giving $36$ and
+$72$. The next missing norm is $28$. This is the first pruning
+step for a row with a repeated minimum.
+
+\op{Checking the labels.}
+The triangle and edge definitions in Section 7 determine the
+four members without a choice of bases. The following table
+completes the list of other possibilities. The file
+\texttt{examples.json} includes convenient bases for comparing
+the two descriptions at $C$. Each is an ordinary integer array.
+The inverse search sees no labels until it identifies a complete
+candidate by isometry.
+
+
+\pg
+\section{The other matrices}\label{app:rivals}
+Each row gives the lower triangular rows of $H$ in the convention of
+Section 2, where the two rivals in $\Pp$ are printed. All sixteen
+matrices below are listed to make lower bounds on the cutoffs
+independent of having to find a lattice.
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+&1&2&3&4&5\\
+\midrule
+$\Ss{1}$ $E_1$ & $40$ & $0,54$ & $0,18,54$ & $10,-18,0,70$ & $2,-18,-18,4,82$\\
+$\Ss{1}$ $E_2$ & $40$ & $0,54$ & $0,18,54$ & $10,-18,0,70$ & $2,18,18,-5,82$\\
+$\Ss{2}$ $E_1$ & $40$ & $12,48$ & $4,-18,70$ & $16,18,-26,76$ & $14,18,-2,-10,88$\\
+$\Ss{3}$ $E_1$ & $54$ & $18,54$ & $0,0,56$ & $18,18,-10,86$ & $9,18,-14,16,98$\\
+$\Ss{3}$ $E_2$ & $54$ & $18,54$ & $0,6,56$ & $18,-6,-8,86$ & $0,24,-10,2,104$\\
+$\Ss{4}$ $E_1$ & $26$ & $8,38$ & $8,-10,44$ & $0,18,-18,54$ & $4,-11,19,-18,86$\\
+$\Ss{5}$ $E_1$ & $56$ & $17,104$ & $19,-23,140$ & $14,38,52,152$ & $15,-3,48,12,180$\\
+$\Ss{6}$ $E_1$ & $48$ & $0,56$ & $15,-1,80$ & $6,14,-34,92$ & $19,4,-3,-12,116$\\
+$\Ss{6}$ $E_2$ & $48$ & $0,56$ & $15,-1,80$ & $6,14,-34,92$ & $19,-1,3,25,116$\\
+$\Ss{6}$ $E_3$ & $48$ & $0,56$ & $15,-1,80$ & $6,14,-34,92$ & $19,1,3,25,116$\\
+$\Ss{6}$ $E_4$ & $48$ & $0,56$ & $15,-1,80$ & $6,14,-34,92$ & $19,-1,-6,25,116$\\
+$\Ss{6}$ $E_5$ & $48$ & $0,56$ & $15,-1,80$ & $6,14,-34,92$ & $19,1,-6,25,116$\\
+$\Ss{6}$ $E_6$ & $48$ & $0,56$ & $15,-1,80$ & $18,16,1,92$ & $12,13,-32,1,110$\\
+$\Ss{7}$ $E_1$ & $28$ & $4,34$ & $3,3,36$ & $1,5,-6,46$ & $10,4,-15,1,46$\\
+$\Ss{8}$ $E_1$ & $22$ & $1,28$ & $9,-6,30$ & $3,12,0,36$ & $5,-4,12,-12,46$\\
+$\Ss{8}$ $E_2$ & $22$ & $7,28$ & $0,0,30$ & $5,11,-9,34$ & $3,-6,-15,3,48$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\op{How to use the table.}
+Take $\Ss6$. The common part through $90$ contains $30$ pairs.
+At $91$ the quartet has four pairs and the other six matrices
+give one, one, one, one, one and two. At positive index
+$63$ just the quartet and $E_6$ have a second pair of that norm.
+At index $65$ the quartet still has that norm and $E_6$ has moved
+past it. Thus the least index for the fourfold spectrum is $65$.
+
+\op{Comparison within one list.}
+Compare the two sequences of counts by the ellipsoid procedure of
+Section 5. Stop at the first differing count and apply the formula
+in that section. For these data the program uses a common
+bound $\max(170,2L)$ within each row and checks that each necessary
+comparison has separated. The \texttt{--json} output records the
+first differing index, the norm and both counts.
+
+
+\pg
+\section{A second proof of the 71-value test}
+The standalone script \texttt{check71.py} uses the displayed $35$
+pairs through $30$ and the matrices in Section 2. It uses the same
+saturation lemma but a different coverage argument.
+
+Build the first three vectors by their first deficits. Adjoin $v_4$,
+then find $d_5$ from the remaining list. Independently adjoin a
+vector of that length to the same first three. Count only the extra
+pairs in each extension. In every such step the new norm plus any
+of the first three applicable norms is at most $30$, so the relevant
+twice-inner products are integers. The bound
+$\sum_{i=1}^4d_i<3d_5$ holds throughout. The only product still
+unknown is $u=2\ip{v_4}{v_5}$.
+
+If $u$ is nonintegral, each $v_5\pm v_4+x$ with $x$ in the ternary
+section must have value above $30$. Use the 27 shifts with coordinates
+in $\{-1,0,1\}$ to get an open interval for $u$. If it is nonempty,
+the two four-dimensional sections still leave a deficit. The
+orthogonal projection off the first three vectors gives a binary
+form on the last coefficients, affine in $u$. At both endpoints
+the form is positive definite and has value above $30$ whenever both
+coefficients are nonzero with maximum absolute value at least two.
+The program checks these assertions in finite boxes. By affinity
+they hold between the endpoints. Coefficients of absolute value one
+in both places give nonintegral norms even for arbitrary ternary
+shifts. No vector can fill the deficit.
+
+For integral $u$ try $-d_4\le u\le d_4$ and test by box enumeration.
+For any positive $H$ the coordinate bound is
+$x_i^2\le 2L(H^{-1})_{ii}$. The calculation gives 27 ternary bases,
+751 choices after $v_4$, and 2081 compatible ordered pairs of
+sections. The final counts in order $L_2,L_3,L_4,F$ are $2,2,6,2$.
+Each survivor is identified by an integral basis change.
+The representatives also agree at position 71 by enumeration through $31$.
+
+\paragraph{Disclosure.}
+AI systems assisted with the research, proofs, software and writing.
+Review has been internal and AI-assisted. There has been no independent
+human referee report. We make no priority claim.
+
+\footnotesize
+\begin{thebibliography}{9}
+\bibitem{small} bigjokker.
+\emph{Four isospectral flat tori in dimension five and eight in
+dimension six}. Research preprint, version 1.0.0 (2026).
+\doi{10.5281/zenodo.25618718}.
+\bibitem{Martinet} J. Martinet.
+\emph{Hermite versus Minkowski}. Preprint (2014).
+\href{https://arxiv.org/abs/1403.1457}{arXiv:1403.1457}.
+\bibitem{Nebe} G. Nebe.
+\href{https://www.math.rwth-aachen.de/~Gabriele.Nebe/papers/venklat.pdf}{\emph{Boris Venkov's theory of lattices and spherical designs}}.
+Survey, author's copy.
+\bibitem{NRR} E. Nilsson, J. Rowlett and F. Rydell.
+\emph{The isospectral problem for flat tori from three perspectives}.
+Bull. Amer. Math. Soc. 60 (2023), 39--83.
+\doi{10.1090/bull/1770}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,679 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.075in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,62,89}
+\definecolor{accent}{RGB}{10,94,96}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Finite group links in a family of four tori},
+ pdfauthor={bigjokker},pdfsubject={Positive definite lattices and isospectral flat tori}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\ww}{\mathcal W}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\hbox to\textwidth{\small\sffamily\color{ink}bigjokker\hspace{1.4em}%
+ Finite group links in a family of four tori\hfill Version 1.0.0\quad\thepage}}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\linespread{1.06}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\T}{\mathrm{T}}
+\newcommand{\Pp}{\mathrm{P}}
+\newcommand{\Ei}[1]{E_{#1}}
+\newcommand{\Ss}[1]{\mathrm{S}_{#1}}
+\newcommand{\spc}{\operatorname{Spec}}
+\newcommand{\bk}[1]{{\color{ink}\bfseries #1}}
+\newcommand{\ot}{\mathop{\perp}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\pg}{\clearpage}
+\newcommand{\op}[1]{\smallskip\noindent\bk{#1}\enspace}
+\DeclareMathOperator{\tr}{tr}
+\setlength{\tabcolsep}{5pt}
+\newcommand{\e}{\mathrm e}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\sat}{\operatorname{Sat}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Finite group links in a family of four tori\par}
+\vspace{7pt}
+{\large\color{accent}Companion proof for the 71-eigenvalue theorem\par}
+\vspace{8pt}
+bigjokker\qquad Version 1.0.0\qquad 26 December 2026
+\end{center}
+
+\begin{abstract}
+For four lattices with the same theta series, five of the six
+pairwise comparisons admit pointwise matchings by a finite group of
+isometries. We determine exactly when the sixth comparison does.
+It happens at six parameters, precisely where isometry classes merge.
+The proof uses degree-four moments. Two bounds on theta series of
+cosets reduce the full positive real axis to a finite calculation.
+At four parameters we need individual values on shells in addition
+to their sums.
+\end{abstract}
+
+\section{The graph}
+Use the lattices $L_2,L_3,L_4,F$ of Section 6 of the paper, with
+\[
+ A=x^2+3y^2+12z^2,\qquad B=3r^2+13s^2,\qquad
+ Q_t=(tA+B)/16,\quad t>0.
+\]
+Two labels are \emph{linked} if some linear isometric placements in a
+common Euclidean space admit a finite orthogonal group meeting the
+two lattices equally often in each orbit. Allow different placements
+for different pairs. An isometry in particular is a link.
+
+\begin{thm}\label{thm}
+The link graph on the four labels is complete at
+\[
+ \mathcal E=\{1/3,\ 1,\ 3,\ 13/3,\ 13,\ 39\}.
+\]
+At every other positive real $t$ just the edge $L_2,F$ is absent.
+Moreover the four labels are then pairwise nonisometric, each with
+automorphism group $\{\pm I\}$.
+\end{thm}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$t$ & Isometric labels & Orders for $L_2,L_3,L_4,F$\\
+\midrule
+$1/3,\ 39$ & $L_4,F$ & $2,4,2,2$\\
+$1,\ 13$ & $L_2,L_3,F$ & $2,2,8,2$\\
+$3,\ 13/3$ & $L_2,L_4$ & $2,4,2,2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sign maps and changes of placement of the paper give the five
+persistent edges. The table gives the sixth at $\mathcal E$ by
+substituting an isometric label. This argument classifies links
+between the displayed members. It makes no assertion about additional
+competitors at rational points.
+
+\pg
+\section{An all-parameter isometry test}
+The table and the last sentence of Theorem~\ref{thm} can be verified
+separately. We recall the definitions. The four horizontal entries
+$x_1,x_2,x_3,x_4$ are $x,y,r,s$. In $L_i$, with
+$\{i,j,k\}=\{2,3,4\}$, they agree modulo four, $z\equiv x\bmod2$,
+and
+\[
+ x+x_i-x_j-x_k\equiv4(x-z)\pmod{16}.
+\]
+In $F$, $h=(r-s)/4$ is integral, $z\equiv h\bmod2$ and
+$(x,y)\equiv(h-2s-2z,h+2s-2z)\bmod8$. Each lattice has coordinate
+covolume $512$. The rows used in \texttt{examples.json} are checked
+by membership and determinant.
+
+\op{Two ends.}
+A nonzero contribution from either $A$ or $B$ is at least $16$.
+For $A$, use $x\equiv y\bmod4$ and $z\equiv x\bmod2$. For $B$, use
+$r\equiv s\bmod4$. In each lattice three independent vectors in $B=0$
+can be found with $A\le112$, and two in $A=0$ with $B\le640$.
+The reader checks their existence directly in the coordinate box
+$[-16,16]^4\times[-4,4]$.
+If $t<1/8$ an isometry must preserve the ternary subspace.
+If $t>64$ it must preserve the binary subspace.
+In either case it preserves the orthogonal complement and therefore
+$A,B$ separately.
+
+\op{Nine intervals.}
+Use $[2^j,2^{j+1}]$ for $-3\le j\le5$. For each source choose any
+five independent vectors, short at the midpoint for speed.
+The squared length of an image is affine in $t$. Equality somewhere
+on a closed interval forces the target length to be no larger than
+the source length at one of its endpoints. The two endpoint
+ellipsoids thus supply a complete finite list for each image.
+
+Match the five squared lengths and ten pairings. Each equality cuts
+the interval to the empty set, a point or the whole interval. If $R$
+and $V$ are the independent source rows and proposed target rows in
+physical coordinates, with lattice bases $H,J$, check integrality and
+absolute determinant one for $HR^{-1}VJ^{-1}$. This also accounts
+for choices of $R$ that do not generate the source. Compare the full
+Grams for every map before counting.
+
+A map valid on an interval preserves both forms separately. These
+give just the two global signs on each member and no maps between
+different members. The isolated solutions, after removing duplicate
+endpoint hits, give the table on page 1. The short test is
+\texttt{python -I -B symmetry.py}.
+
+\pg
+\section{What a link would imply}
+Call a pair of real homogeneous quartics $P,P'$ \emph{matched} at $t$
+if they have identical multisets of values on $L_2,F$, respectively,
+at every fixed value of $Q_t$. Consider the assertion
+\begin{equation}\label{goal}
+  \text{Every matched pair has }\quad
+  P=P'\in\Span_{\R}\{A^2,AB,B^2\}.
+\end{equation}
+All three indicated pairs are matched. Indeed the four members
+have the same multiset of pairs $(A,B)$ by the persistent edges
+of the paper, whose maps preserve both forms.
+
+\begin{lemma}
+If \eqref{goal} holds at $t$, the edge $L_2,F$ is absent there.
+\end{lemma}
+\begin{proof}
+Use the rational placement argument of Section 9 of the paper.
+With $L_2$ fixed in the given coordinates a link would give a finite
+rational group $K$ preserving $Q_t$, and linking $L_2$ to an
+isometric placement of $F$. The group preserves a full lattice,
+namely the intersection of all its translates of the two lattices.
+Every invariant quartic and its pullback to $F$ are matched.
+
+The fourth moment of the shortest shell of this common lattice
+gives a nonradial invariant quartic by Section 8 of the paper.
+On $Q_t=1$, condition \eqref{goal} makes it a nonconstant polynomial
+of degree at most two in $p=tA/16$. For $g\in K$, factoring the
+difference at $p(gx)$ and $p(x)$ gives $p\circ g=p$ or
+$p\circ g=cQ_t-p$ for a constant $c$. Here we homogenize first
+and use that the polynomial ring is a domain. The latter expression
+has eigenvalues $c-1,c$ with multiplicities $3,2$ relative to $Q_t$.
+These cannot be the eigenvalues of a rank-three orthogonal
+projection with those multiplicities. Thus $K$ preserves $A,B$.
+
+A rational rotation for $3r^2+13s^2$ has trace $2u$ with
+$u^2+39v^2=1$ over $\QQ$. Finite order forces integral trace.
+Neither $1/39$ nor $1/52$ is a rational square, so only $\pm I$
+occur. Any two reflections then differ by at most a sign. Thus
+$K$ preserves some line of the binary summand. The squared norm of
+projection to that line times $Q_t$ is an invariant quartic.
+It varies on the unit circle of the binary summand, contradicting
+\eqref{goal}.
+\end{proof}
+
+We prove \eqref{goal} for all $t\notin\mathcal E$. Usually the sum
+of the values on each shell suffices. In four cases it matters that
+the values themselves match.
+
+\pg
+\section{Two lengths before specialization}
+Let $R_{ab}\in\Z^{140}$ be the row obtained at $(A,B)=(a,b)$ by
+summing the 70 quartic monomials, first on $L_2$, then on $F$.
+Use both signs and concatenate the sums. A row acts on the
+coefficient column of $(P,-P')$. A scalar shell has row
+\[
+   \sum_{ta+b=\lambda}R_{ab},\qquad \lambda=16Q_t .
+\]
+These sums annihilate every matched pair. All rows annihilate
+the three known pairs in \eqref{goal}, independent also modulo
+$p=10007$ by the coefficients of $x^4,x^2r^2,r^4$.
+A rank of $137$ over $\Fp$ therefore suffices, since a nonzero
+minor modulo $p$ is nonzero over $\R$.
+
+\op{How to form a row.}
+List $(x,y,z)$ and $(r,s)$ separately subject to
+\[
+ x\equiv y\bmod4,\qquad z\equiv x\bmod2,\qquad r\equiv s\bmod4.
+\]
+The two sides join precisely when their labels in the same row
+of the following table agree, with the indicated component moduli.
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+ & Ternary label & Binary label & Moduli\\
+\midrule
+$L_2$ & $(x,-3x+y+4z)$ & $(r,r+s)$ & $(4,16)$\\
+$F$ & $((y-x)/4,x+2z)$ & $(s,(r-s)/4-2s)$ & $(2,8)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $F$ the second label equality also gives $z\equiv(r-s)/4\bmod2$.
+Sum each monomial on each part of each label. Each entry of $R_{ab}$
+is the sum over labels of products of the corresponding two sums.
+
+On these lists $a,b$ are multiples of eight. On a joined pair
+$7a+b\equiv0\bmod16$, by integrality at $t=7$, so $a\equiv b\bmod16$.
+The computation uses exact coordinate bounds from the two forms.
+For a direct check, \texttt{link\_shells.py} compares all 108 occupied
+nonzero rows in $a\le224,\ b\le288$ with the sums obtained by
+enumerating the original two five-dimensional lattices.
+
+\op{Which rows matter?}
+If $R_{ab}$ is a linear combination modulo $p$ of other rows at
+$a'\le a$, $b'\le b$, those terms are strictly cheaper for every
+$t>0$. Such a dependence can be used even at parameters where
+several costs coincide. First we prove that all rows outside
+\begin{equation}\label{box}
+  0\le a\le768,\qquad 0\le b\le8784
+\end{equation}
+have this property. We must control both ends of the
+positive parameter axis without a bound on denominators.
+
+
+\pg
+\section{A coefficient bound for one free length}
+Fix one cost, say $A=a$, and regard $B$ as free, or conversely.
+For a fixed vector in the fixed part, the possible free vectors
+are a translate of the pure lattice $K$ obtained by setting the
+fixed part to zero. Write $R$ for the free form and $q=R/16$.
+Use $(x/4,y/4,z/2)$ for the pure ternary coordinates and $(r,s)$
+for the binary ones. The following row bases follow from the
+congruences on page 2.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$q$ & $L_2$ & $F$\\
+\midrule
+$A/16$ & $(1,-1,0),(0,2,1),(4,0,0)$ & $(2,0,0),(-3,1,1),(2,2,0)$\\
+$B/16$ & $(4,-4),(16,0)$ & $(4,4),(-10,6)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular both members give the same Gram in these bases.
+For $q(X)=X^\top G X/2$, the two matrices and usable levels are
+\[
+ G_A=2\begin{pmatrix}4&-6&4\\-6&15&0\\4&0&16\end{pmatrix},
+ \quad N_A=24,\qquad
+ G_B=2\begin{pmatrix}16&12\\12&48\end{pmatrix},
+ \quad N_B=312.
+\]
+In each case $NG^{-1}$ is integral with even diagonal entries, so $Nq$
+is integral on $K^\#$. Each occurring shift
+belongs to $K^\#$ for the polar form of $q$. Indeed the difference
+of two values of $q$ in one translate is integral by
+$7A+B\equiv0\bmod16$ and $7$ is a unit modulo $16$.
+Multiplying any such shift by eight gives a vector in $K$, directly
+by the pure congruences. At a fixed cost all contributing shifts,
+including those from the other member, have the same $q$ modulo one.
+
+\begin{lemma}\label{bound}
+Let $K$ be one of these two lattices and let $j\le4$ be a
+nonnegative integer. Form a finite linear combination of
+\[
+  \sum_{X\in K+\alpha} h(X)\e^{2\pi i q(X)\tau},
+ \qquad \Im\tau>0,
+\]
+with homogeneous harmonic polynomials $h$ of degree $j$, possibly
+different for each term. Assume $8\alpha=0$ in $K^\#/K$ and that
+$q(\alpha)$ is common modulo one. If all coefficients through
+exponent $44$ in the ternary case or $560$ in the binary case
+vanish, so does the series.
+\end{lemma}
+The bounds correspond to $A\le704$ and $B\le8960$. We include
+the proof to specify the cusp and the subgroup used in this test.
+
+\pg
+\subsection*{Transformation of the translates}
+Write $D=K^\#/K$, $n=\rk K$, $k=n/2+j$ and $e(t)=\exp(2\pi it)$.
+The form $q$ induces a quadratic form on $D$ modulo one, with
+nondegenerate polar pairing $b$. For a single $h$ put all translates
+in a column indexed by $D$. Under $\tau\mapsto\tau+1$ and
+$\tau\mapsto-1/\tau$, after removing the weight $k$ factor, the
+column transforms up to constant phases by
+\[
+  (Tf)(x)=e(q(x))f(x),\qquad
+  (Sf)(x)=|D|^{-1/2}\sum_{y\in D}e(-b(x,y))f(y).
+\]
+Indeed $T$ follows term by term. For $S$, in orthonormal coordinates
+the Fourier transform of $h(X)\exp(-\pi t|X|^2)$ is
+$i^{-j}t^{-k}h(Y)\exp(-\pi |Y|^2/t)$ for real $t>0$.
+Differentiate the Gaussian transform using $h$ as differential
+operator. Terms with a pair of contracted indices vanish by
+harmonicity. Continue to $\Re t>0$, take $t=i/\tau$ and apply
+Poisson summation, grouping the dual points modulo $K$.
+Changing $Y$ to $-Y$ if needed costs just $(-1)^j$.
+Only the weight, dimension and degree enter the phases.
+
+For fixed $\alpha\in D$ and $u,v\in\Z$ put
+\[
+  (W_{u,v}f)(x)=e(uvq(\alpha)+v b(\alpha,x))f(x+u\alpha).
+\]
+Conjugation by $T$ and $S$ sends $(u,v)$ to $(u,v-u)$ and
+$(-v,u)$ respectively, by substitution. Thus a word representing
+$g=\left(\begin{smallmatrix}a&b_0\\ c&d\end{smallmatrix}\right)
+\in\SL_2(\Z)$ acts on these indices by $g^{-\top}$. Denote its
+unitary matrix on columns by $\rho$.
+
+Suppose $N\mid c$. Since $ND=0$ and $Nq=0$ modulo one on $D$,
+conjugating $W_{0,1}$ gives $W_{0,a}$ for every $\alpha$.
+By nondegeneracy $\rho f(x)=P(x)f(ax)$ with $|P(x)|=1$.
+Conjugating $W_{1,0}$ gives $W_{d,-b_0}$. Evaluation at zero gives
+\[
+ P(d\alpha)=P(0)e(b_0d q(\alpha)),\qquad
+ P(x)=P(0)e(ab_0q(x)).
+\]
+For the first identity, the shift in $W_{d,-b_0}$ contributes
+$e(-b_0d q(\alpha))$ at zero. For the second, put $\alpha=ax$
+and use $ad\equiv1\bmod N$. If also
+$a\equiv1\bmod8$, each term of Lemma~\ref{bound} transforms by
+the same factor, of absolute value $|c\tau+d|^k$.
+
+\pg
+\subsection*{Order at infinity}
+Let $\Gamma$ be the subgroup given by $N\mid c$ and
+$a\equiv1\bmod8$. Its index $I$ in $\SL_2(\Z)$ satisfies
+\[
+ I\le4N\prod_{\ell\mid N,\ \ell\ \mathrm{prime}}(1+1/\ell)
+ =\begin{cases}
+   192 & (N=24),\\
+   2688 &(N=312).
+ \end{cases}
+\]
+Indeed the bottom row modulo $N$, up to a unit, distinguishes
+the cosets for $N\mid c$. Modulo $\ell^e$ there are
+$\ell^e+\ell^{e-1}$ primitive rows up to units by direct counting.
+Combine them by the Chinese remainder theorem and use
+$|(\Z/8)^\times|=4$ for the extra condition.
+
+Let $f$ be the linear combination in the lemma, assumed nonzero.
+For right cosets $\Gamma g$ take the product
+\[
+ U(\tau)=
+ \prod_{\Gamma g\in\Gamma\backslash\SL_2(\Z)}
+         |(c\tau+d)^{-k} f(g\tau)|.
+\]
+Its factors are absolute values of holomorphic functions and do
+not depend on the representatives. Each stays bounded as
+$\Im\tau\to\infty$, by the formulas on the preceding page.
+Since $-I_2\notin\Gamma$, the two distinct cosets of $I_2$ and
+$-I_2$ each contribute $|f(\tau)|$.
+If $f$ has first exponent $\nu$, then
+$U(\tau)=O(\exp(-4\pi\nu\Im\tau))$ there. Right multiplication
+permutes the cosets, and $U$ transforms in absolute weight $kI$.
+
+Use the modular discriminant $\Delta$, of weight $12$ for
+$\SL_2(\Z)$, without zeros in the upper half-plane and with a
+simple zero at infinity.\footnote{See D.~Zagier,
+\emph{Elliptic Modular Forms and Their Applications},
+\href{https://www.its.caltech.edu/~matilde/Zagier123ModularForms.pdf\#page=20}{Section 2.4, formula (22) and Proposition 7}.
+The nonvanishing follows from the product.}
+Then
+\[
+    \frac{U(\tau)^{24}}{|\Delta(\tau)|^{2kI}}
+\]
+is invariant and locally the absolute value of a holomorphic
+function. If $\nu>kI/24$ it tends to zero at the cusp.
+Its positive maximum on the usual closed fundamental region would
+be a local maximum in the upper half-plane, by invariance. This
+contradicts the maximum principle and the decay at the cusp.
+
+Thus $\nu\le kI/24$. For $j=4$ the bounds are
+$(11/2)\,192/24=44$ and $5\cdot2688/24=560$. Smaller degrees
+give no larger bounds. This proves Lemma~\ref{bound}.
+
+
+\pg
+\section{Certifying the two strips}
+In this section use one fixed cost and one free cost, the latter
+denoted by $R$. Include all fixed costs from zero up to a chosen
+value $f$. Let $M$ contain the joint rows $R_{ab}$ in this strip
+through $768$ for free $A$ or $8960$ for free $B$. Both bounds
+reach Lemma~\ref{bound}. Form $M_{\rm short}$ from the same rows
+inside \eqref{box}, trimming only the free $B$ list.
+All occupied fixed values in the indicated ranges occur in the
+enumeration. This is also checked by listing the separate projections.
+
+We augment $M$ but leave $M_{\rm short}$ alone. Write $\Delta_R$ for the
+Laplacian for the diagonal form $R$, with inverse diagonal
+coefficients. At each fixed cost add two rows evaluating
+\[
+      (156\Delta_R)^l,\qquad l=1,2,
+\]
+on the monomials in place of their values, summed at free coordinate
+zero. Here $156$ clears denominators. This tests the constant
+harmonics lost on dividing by $R^l$ at the origin. The added rows
+need no separate match. By \eqref{ranks} they are in the rational
+span of the joint rows.
+
+\op{The three rational checks.}
+Group the columns by degree $d$ in the free variables, writing
+$M_d$ for the resulting blocks. Let $D$ act on coefficient columns
+by $R\Delta_R$ in each member. The reader uses an integral multiple,
+which has the same effect. At every prefix the following ranks agree.
+\begin{equation}\label{ranks}
+\rk_{\Fp} M_{\rm short} = \rk_{\QQ} M
+ =\sum_{d=0}^4 \rk_{\QQ} M_d
+ =\rk_{\QQ}\begin{bmatrix}M\\ MD\end{bmatrix}.
+\end{equation}
+The results below give one entry per occupied fixed cost.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+$f$ for $A$ &0&16&24&40&48&64&88&96\\
+Rank &5&71&91&104&128&133&135&137\\
+\midrule
+$f$ for $B$ &0&16&40&48&64&88&120&144&160&192&208&256\\
+Rank &4&34&57&78&102&110&116&116&124&131&135&137\\
+\bottomrule
+\end{tabular}
+\end{center}
+Equation \eqref{ranks} says that the right kernel of $M$ is stable
+under projection to each free degree and under $D$. Indeed the
+image of the full matrix is the sum of the images of its blocks.
+Equality of the dimensions makes that sum direct. The stacked
+rank gives stability under $D$.
+
+\pg
+\subsection*{Why the finite checks suffice}
+A polynomial homogeneous of degree $d$ in the $n$ free variables
+splits as a sum of terms $R^l h_{d-2l}$ with $h_j$ harmonic.
+In this decomposition $R\Delta_R$ has the respective eigenvalues
+\[
+       2l(2d-2l+n-2),\qquad 0\le l\le \lfloor d/2\rfloor .
+\]
+Indeed differentiation gives
+$\Delta_R(R^l h_j)=2l(2j+2l+n-2)R^{l-1}h_j$ for $l>0$.
+Decompose the Laplacian of the polynomial by induction, lift each
+term by this formula and subtract. The remainder is harmonic.
+The eigenvalues at fixed degree are distinct, so every component is
+obtained by a polynomial in $D$ on that degree. The coefficients in
+the fixed variables are spectators.
+
+Take any rational column in the kernel of $M$. Each component
+just described is still in the kernel, by \eqref{ranks}. At one
+fixed cost, sum this component over the allowed choices. On positive
+free shells divide the equation by $R^l$, obtaining the harmonic
+sum through the required bound. At zero, a positive-degree harmonic
+vanishes. A constant with $l=0$ is already tested by the ordinary
+row. For a constant with $l>0$ the additional row of order $l$
+gives the missing sum times
+$156^l\prod_{i=1}^l 2i(2i+n-2)$ by differentiation.
+
+The sum over the fixed vectors is finite. On the free side it
+has exactly the form in Lemma~\ref{bound}, after identifying the
+two pure lattices in their displayed bases. Harmonicity is unchanged
+by a common rescaling of the metric. Hence the sum is zero at
+every free cost. Reassemble the components. All rows of the
+infinite strip therefore belong to the rational row span of $M$.
+
+\op{Returning to the prime.}
+A maximal minor of $M_{\rm short}$ remains nonzero modulo $p$ and has size
+$\rk_{\QQ}M$. Solve for each further row on the columns of this
+minor. Cramer's rule uses only denominators prime to $p$.
+Thus the list $M_{\rm short}$ spans the full strip also modulo $p$.
+
+For example, if $a>768$ and $b\le256$, use the prefix of fixed
+$B$ ending at $b$. If $b>256$, the corner $a'\le768$, $b'\le256$
+already has rank $137$. This handles every $a>768$. The same
+argument with fixed $A$ through $96$ handles $b>8784$. All
+spanning rows are strictly cheaper than the row being replaced.
+
+\pg
+\section{Where sums can lose rank}
+The box \eqref{box} contains $7361$ occupied pairs other than the
+origin. Retain a pair if its row is independent modulo $p$ of all
+other rows at weakly smaller coordinates. The procedure in
+\texttt{minimal} processes $a$ in increasing order. At each step
+merge the new rows with the previously retained ones, scanning the
+merged list by $(b,a)$. Keep the new rows that raise rank.
+A skipped row is spanned by its predecessors, so induction gives
+the same test as using the entire box. The process retains
+$462$ rows of total rank $137$.
+
+Every omitted joint row lies in the span of retained rows of
+strictly lower cost, for every $t>0$. This includes the rows outside
+the box by Section 6. If no two retained rows tie in cost, induction
+in increasing cost recovers them all from the scalar sums.
+In particular every irrational $t$ is settled.
+
+\op{Ties.}
+For two retained pairs with $a>c$ and $b<d$ form
+$t=(d-b)/(a-c)$. This gives $8526$ distinct positive fractions.
+Process a tied group by comparing the rank after adjoining all its
+rows to the earlier ones with the rank after adjoining just their
+sum. When they agree, the same induction still works. The earlier
+span already absorbs contributions from any omitted pairs at this
+cost. Exactly $1997$ parameters require further work.
+
+For $t=u/v$ in lowest terms compute complete scalar rows at
+\[
+  n=ua+vb<\min(769u,8785v).
+\]
+All contributing pairs lie inside \eqref{box}. Of these tests,
+$624$ do not give rank $137$ by this cutoff. For those fractions
+generate the joint rows afresh as far as needed for
+$n\le172u+496v$ by the two label tables. This second choice is simply
+a convenient computational budget. An incomplete rank at either
+cutoff carries no negative conclusion.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Test & Fractions left\\
+\midrule
+Some retained costs coincide & 8526\\
+First rank loss at a tied group & 1997\\
+Direct sums in the box & 624\\
+Direct sums through $172u+496v$ & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+These twelve are $\mathcal E$ together with
+$1/2,3/5,1/9,13/9,9,117$.
+
+\pg
+\section{When individual values matter}
+For the six fractions outside $\mathcal E$ enumerate directly in
+the two original lattice bases. Use squared lengths $W=uA+vB$
+through the inclusive bounds below. One vector per antipodal pair
+suffices, since quartics are even. Take a minus sign on the second
+member's columns and use the coefficient column $(P,P')$. All
+calculations from here on are over $\QQ$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$t$ & Bound & Sum rank & Choice steps & Largest list\\
+\midrule
+$1/2$ &1600 &137 &--- &---\\
+$3/5$ &4000 &137 &--- &---\\
+$1/9$ &3850 &128 &127 &3133\\
+$13/9$ &23300 &128 &33 &64\\
+$9$ &5800 &134 &17 &9\\
+$117$ &24500 &134 &15 &18\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\op{Choose coordinates once.}
+Sum the rows of quartic values at each occupied length on each
+side, with the indicated sign. In the common kernel of these shell
+equations take first the three columns of
+\[
+ U=\{(P,P):P\in\Span(A^2,AB,B^2)\}.
+\]
+Indeed the joint counts agree, and the three displayed polynomials
+are independent. Extend them to a basis of the kernel, of dimension
+$d=140-\text{sum rank}$. Let $K$ be the matrix of these $d$ columns.
+The reader checks $K$ by multiplication and by rank.
+For $t=1/2,3/5$ we have $d=3$ and the kernel is already $U$.
+
+\op{A finite disjunction.}
+For every vector $x$ on either side, at least one equation
+\[
+                  P(x)=P'(y)
+\]
+must hold, with $y$ ranging over the opposite shell. Reverse the
+roles of $P,P'$ for a source on the second side. Each choice is one
+integral equation. Multiply its row on the right by $K$ to write
+it in the $d$ coordinates. Use shells with 2 to 16 antipodal pairs.
+We can drop the requirement that distinct sources use distinct
+targets. All matches still satisfy the resulting tests.
+
+\op{Why dimension alone fails.}
+A particular choice may remove some of $U$. For example $A^2$
+takes different values when $A(x)\ne A(y)$. Even if a kernel
+falls to dimension three or less, a direction outside $U$ could
+survive. We check containment itself.
+
+\pg
+\subsection*{How the choice test terminates}
+Keep a list of homogeneous linear systems in the $d$ coordinates.
+Initially there is one system with no rows. A system represents all
+the solutions of its equations, over the reals. The reader stores a
+reduced row echelon basis, clearing each row to relatively prime
+integers with positive pivot.
+
+\op{The test.}
+Retire a system exactly when all of columns $4,\ldots,d$ are pivot
+columns, counting from one. This is equivalent to containment of its
+kernel in $U$. Indeed the pivot rows starting in these columns then
+have no other entries. All the corresponding coordinates vanish.
+Conversely a free variable among these columns could be set to one.
+For example, in five coordinates these two rank-two systems differ.
+\[
+ \begin{pmatrix}0&0&0&1&0\\0&0&0&0&1\end{pmatrix}
+ \quad\text{passes},\qquad
+ \begin{pmatrix}0&1&0&0&0\\0&0&0&1&0\end{pmatrix}
+ \quad\text{leaves the fifth coordinate free}.
+\]
+
+\op{One step.}
+Take a source and its possible matches. If one choice has zero row
+in the $d$ coordinates, skip this source. Otherwise count a step.
+For each system on the list, proceed as follows.
+\begin{enumerate}
+\item If any choice row is already implied, keep the system itself.
+That choice retains the whole solution space, and no choice can
+increase it.
+\item Otherwise append each choice row separately, reduce and
+test the resulting systems. Keep all that have not retired.
+\item Merge identical reduced systems. They have the same solution
+space, hence the same response to every future test.
+\end{enumerate}
+Any actual matched pair remains in at least one live system until
+proved to belong to $U$. In all four cases the list empties. This
+proves \eqref{goal} and completes Theorem~\ref{thm}.
+
+\op{Reproducing the calculation.}
+Run \texttt{python -I -B symmetry.py} for the first table.
+With \texttt{python-flint} installed, run \texttt{python -I -B links.py}
+for the full proof. The option \texttt{-{}-direct} checks the isometries
+and the six fractions alone. This last enumeration in the original
+bases is independent of the factored sums in \texttt{link\_shells.py}.
+The step counts depend on order. Only the empty final lists matter.
+
+\medskip
+{\small\noindent Text and tables \copyright\ 2026 bigjokker.
+CC BY 4.0. The companion programs are distributed under the MIT
+license. See the main article for the computational disclosure.}
+\end{document}

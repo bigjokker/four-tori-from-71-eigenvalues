@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Cite this version when using these results or programs."
+title: "Four flat tori from 71 eigenvalues"
+type: software
+authors:
+  - name: "bigjokker"
+version: "1.0.0"
+date-released: 2026-12-26
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "Among all flat five-dimensional tori, six isometry classes agree on a particular list of 70 positive eigenvalues with repetitions. Exactly four remain at 71. With the volume given, 55 are necessary and sufficient for this quartet. This article determines the sharp indices for nine spectra with four classes and eighteen with a single class. It gives a family of equal-volume pairs with unbounded sharp index. A supplement determines the finite group link graph of the four labelled members at every positive parameter. The accompanying Python programs use exact arithmetic. The author used AI assistance. There has been no independent human referee report."
+keywords:
+  - "isospectral flat tori"
+  - "theta series"
+  - "inverse spectral problems"
+  - "lattices"
+  - "quadratic forms"
+preferred-citation:
+  type: unpublished
+  title: "Four flat tori from 71 eigenvalues"
+  authors:
+    - name: "bigjokker"
+  year: 2026
+  version: "1.0.0"
